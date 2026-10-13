@@ -4,7 +4,6 @@ import * as editorProtocol from '../utils/protocols/editor-skill-protocol';
 import * as onsidianProtocol from '../utils/protocols/obsidian-skill-protocol';
 import { putTextIntoBlock } from '../utils/putTextIntoBlock';
 
-
 const getIndent = (editor: vscode.TextEditor) => {
 	return editor.document.lineAt(editor.selection.active.line).text.match(/^[\t ]*/)?.[0] ?? '';
 };
