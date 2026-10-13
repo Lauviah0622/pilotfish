@@ -46,7 +46,7 @@ export const DART_BLOCK_COMMENT = {
 	open: '/*',
 	close: ' */',
 	insertOpen: '/*',
-	contentPrefix: ' * ',
+	contentPrefix: '',
 } satisfies BlockSyntax;
 
 // <!--
