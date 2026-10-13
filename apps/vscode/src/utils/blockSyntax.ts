@@ -38,6 +38,14 @@ export const C_LIKE_LANG_DOC_BLOCK_COMMENT = {
 	contentPrefix: ' * ',
 } satisfies BlockSyntax;
 
+export const DART_BLOCK_COMMENT = {
+	kind: 'block',
+	open: '/*',
+	close: ' */',
+	insertOpen: '/*',
+	contentPrefix: '  ',
+} satisfies BlockSyntax;
+
 // <!--
 //   example
 // -->
@@ -51,6 +59,7 @@ export const XML_STYLE_BLOCK_COMMENT = {
 
 export function getBlockSyntax(languageId: string) {
 	if (languageId === 'markdown') return OBSIDIAN_CALLOUT_BLOCK;
+	if (languageId === 'dart') return DART_BLOCK_COMMENT
 	if (lineCommentLangs.has(languageId)) return SCRIPT_LANG_STYLE_COMMENT;
 	if (htmlLangs.has(languageId)) {
 		return XML_STYLE_BLOCK_COMMENT;
