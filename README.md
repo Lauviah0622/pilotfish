@@ -2,26 +2,88 @@
 
 Intentional, context-first tools for human-led AI collaboration.
 
-Pilotfish helps turn code, notes, and project context into stable references for AI-assisted work.
+Pilotfish 讓你在程式碼與筆記中直接提出要求，透過編輯器插件與 agent skills，將脈絡、討論和成果留在共同維護的文件裡。
+
+## Motivation
+
+長期使用 AI 工作時，困難往往出現在每次任務之間：背景需要重講、決策散落在聊天紀錄，先前的修正也未必能帶進下一輪。單次 prompt 可以啟動工作，但專案脈絡、工作方法與決策歷史，需要有能持續維護的位置。
+
+Pilotfish 的出發點是：**建立在 LLM 之上的工具，也需要以協作為核心的抽象。** 人與 AI 要能指向同一份文件、理解局部要求、留下可檢查的成果，並在理解有落差時繼續修正。
+
+因此，Pilotfish 把程式碼與筆記當作共同工作空間。你在相關位置寫下意圖，將檔案與行號交給 agent；agent 依協定處理並回寫結果，讓要求、修改與討論保留在原本的脈絡裡。人負責方向與判斷，工具協助連接每一輪工作。
+
+完整論述見 [LLM 的協作抽象](docs/why-we-need-new-abstraction-view-in-llm.md)。
+
+## Core Concepts
 
 
-# Layers
+Pilotfish 希望建立一個由人主導、能累積共同理解的 AI 工作環境。以下概念是設計方向；目前的實作集中在文件內協作、編輯器入口與 skills 管理。
+
+- **Shared workspace — 共享脈絡。** 程式碼、筆記與設計文件提供可引用、可更新的工作位置。引用時保留相關範圍，也區分已確定的決策與暫時想法。
+- **Working agreement — 協作約定。** 透過明確的要求與回覆格式，讓雙方知道目前是在提問、討論還是要求修改，以及工作是否完成、仍在進行或遇到阻礙。
+- **Skills — 可重用的方法。** 將定位、處理與回寫等工作方式整理成 agent 可讀取的程序，讓同類任務有一致的處理依據。
+- **Action boundary — 行動邊界。** 編輯器協助建立要求與複製引用，agent 使用工具執行任務；任務範圍、檢查方式與需要人決定的事項應清楚表達。
+- **Artifact lifecycle — 成果延續。** 修改、答案與決策留在文件中，形成「討論 → 決定 → 記錄 → 重用 → 修正」的循環，供下一輪協作引用。
+- **Calibrated memory — 可校正的默契。** 長期偏好應是能修正的預設，並服從當下明確要求。這仍是設計方向，尚未形成專門的 memory calibration 功能。
+
+## Example Workflow
+
+以下範例假設已安裝對應插件，且 agent 能讀寫同一份專案或 vault，並載入相應 skill。插件目前協助產生與複製引用，仍需由你把要求貼到 agent。
+
+### VS Code：在程式碼旁提出修改
+
+1. 在要修改的程式碼旁執行 `PilotFish: Insert Agent Block`，寫入具體要求。例如：
+
+   ```ts
+   /* @agent:action:do
+    * 將 fetchUser 改名為 getUser，更新所有呼叫並執行相關測試。
+    */
+   ```
+
+2. 將 `pilotfish-vscode.copyPathPrefix` 設為 `$collab `（含結尾空白）。游標留在該 block 內，執行 `PilotFish: Copy agent instuction`，複製檔案與 action 行號，例如 `$collab src/user.ts:24`。
+3. 將引用貼給 agent。agent 依 source 協定定位要求、修改程式並驗證，再於原 block 加入 `@agent:reply:done`，說明完成事項與驗證結果。
+4. 在編輯器檢視 diff 與回覆，必要時補充下一輪要求。若只是想詢問或討論，可使用 `ask` 或 `discuss`。
+
+### Obsidian：在設計筆記中展開討論
+
+1. 在筆記相關段落建立以下 callout，寫明要討論的範圍：
+
+   ```md
+   > [!Comment] For Agent
+   > 請比較這兩個資料同步方案的取捨，先給建議，保留尚未確定的假設。
+   ```
+
+2. 目前插件的 `Insert for agent block` 會插入 `[!Question]`，需手動改為上述 `[!Comment]`。將游標放在要求所在行，執行 `Make one line collab prompt`，複製如 `$collab notes/sync-design.md:18` 的引用。
+3. 將引用貼給 agent，並明確要求依 `markdown-comment-protocol` 處理該段。共同 `collab` router 尚未接通，不能只依賴預設 prefix 自動選擇 Markdown 協定。
+4. Agent 在附近新增 `For User` callout，先標記 `Pending...`，再原位更新為建議與取捨。原始要求保留，你可以在同一份筆記繼續修正，確認後再要求整理進正文。
+
+## Components
+
+`apps/` 目前包含五個元件，分別負責編輯器操作、agent 工作規則與 skills 部署：
+
+| 元件 | 責任 |
+| --- | --- |
+| [VS Code extension](apps/vscode/) | 插入協作 block、補全 source action，並複製檔案與行號引用。 |
+| [Obsidian plugin](apps/obsidian-pilotfish-plugin/) | 在筆記插入 callout、複製游標位置引用，提供 prefix 與 skill 路徑設定。 |
+| [Editor skills](apps/editor-skills/) | 定義 source comment 中的 `collab` 協定，包含 `do / ask / discuss` 與回覆生命週期。 |
+| [Obsidian skills](apps/obsidian-skills/) | 提供 Markdown 協作與格式規則，並收錄 Obsidian 相關 skills。 |
+| [Skills manager](apps/skills-manager/) | 以單一來源目錄管理 skills，提供初始化、盤點、差異比較、部署與 archive import。 |
+
+編輯器插件提供操作入口，skills 告訴 agent 如何處理要求；skills-manager 則負責將維護中的 skills 部署到指定 agent 或專案目錄。
+
+## Current Status
 
 
-- Service memory: 
-  - 長期互動傾向 / behavioral prior
-  - 定時透過 discussion 的方式進行校正
-- Project context: 明確世界狀態 / source of truth
-  - save in the project
-- Inline action: local intent / colocated instruction
-  - assign with the inline block or comment
-- Skill:
-  - reusable method
-  - procedural abstraction
-- Prompt:
-  - invocation / pointer
-  - Directly invocate the inline action
-  
+目前處於早期開發階段，已有文件內協作的基本工具，接下來的重點是讓兩個編輯器的行為一致，並完成可重現的安裝流程。
 
+以下依 2026-11-25 工作區程式碼對照 [Roadmap](docs/roadmap.md) 整理；這是實作盤點，未重新驗證編輯器操作、agent E2E 或乾淨環境安裝。
 
-  
+| 範圍 | 目前狀態 |
+| --- | --- |
+| 編輯器基本操作 | VS Code 已有 block 插入、source action 補全、定位與引用複製；Obsidian 已有 callout 插入、游標行號複製與 build／package／deploy 腳本。 |
+| 協作協定 | Source 與 Markdown 各有 skill 與 agent 測試程式；共同 `collab` router、Markdown block 定位與兩端模板一致性尚未完成。 |
+| Skills 管理 | 已有 `init / doctor / diff / apply / import`、dry-run、覆寫保護、路徑排除與寫入限制，以及 `--source / --target` 指定部署範圍。 |
+| 打包與安裝 | Skills-manager 已採暫存目錄驗證後替換 skill root；舊 `scripts/install.js` 仍採合併複製。統一 skill builder 與 artifact 安裝流程尚未完成，Obsidian Apply 所需的 skill assets 也尚未接通。 |
+| 後續能力 | 共用 `packages/editor-core`、完成 block 清理、檔案引用補全與穩定 task ID 的 TODO 協作仍待實作；memory calibration 暫緩。 |
+
+近期順序沿用 roadmap：先完成共用 editor core 與完整協作流程，再統一 skills 打包／安裝，接著補齊日常編輯操作與 TODO 協作，最後以乾淨安裝和小規模試用驗證整體體驗。
