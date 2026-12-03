@@ -18,6 +18,13 @@
 - [ ] delete agent block #T0
 - [ ] summarie agent block -> 可能會變成一種 action #T1
 - [ ] agent block ref file intellesense #T0
+- [ ] 複製的指令：用作指定檔案存取的位置
+	- [ ] 指到檔案：
+	- [ ] 指到特定行數
+	- [ ] 指到特定 markdown
+- [ ] dart 的解析有問題
+	- [ ] 新增 dart 的 test case
+	- [ ] start 的 line 辨識不到
 
 
 ### obsidian-pilotfish-plugin
@@ -34,7 +41,8 @@
 
 
 ### TODO in markodwn
-- [ ] 跟 todo 的互動方式
+
+- [ ] 跟 todo 的互動方式，很常出現透過 MD 指派任務的情境
 - [ ] 怎麼不要 invocation block 直接回答問題？
 
 ## skill
