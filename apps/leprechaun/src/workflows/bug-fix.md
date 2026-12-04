@@ -1,0 +1,14 @@
+# Bug Fix
+
+Start with a bug report in a target repository. Use the reported symptoms to establish a baseline, determine the expected behavior, and verify the fix through the affected entry points.
+
+1. **Read the report and repository instructions.** Capture the reported symptoms, affected entry points, and requested deliverables. Read the applicable `AGENTS.md` and identify relevant repository skills. Use those skills and any selected packs for investigation and verification. Check tool availability before relying on a pack. Follow the target repository's instructions where workflow guidance conflicts with its conventions. [Pack format](../packs/README.md)
+2. **Reproduce the symptoms.** Run the reported entry points on the current revision. Record the environment, inputs, data version, reproduction steps, and observed outputs. Compare equivalent inputs when the report spans multiple entry points. If a symptom cannot be reproduced, record the checks attempted and what remains unverified.
+3. **Investigate and establish expected behavior.** Trace each symptom to the relevant code and data. Record the hypotheses tested, the evidence that supports the root cause, and how the affected scope was measured. Derive expected behavior from available requirements, contracts, or an independent check. Record assumptions allowed by the repository or task. Bring unresolved product decisions to the requester when they affect the fix. Give each acceptance criterion a stable ID such as `AC-01`.
+4. **Add regression coverage and fix the bug.** Demonstrate that a regression check detects the reported problem before the fix. Implement the smallest change that addresses the confirmed cause, then rerun the check. Follow the target repository's commit conventions, including separate test and fix commits where required.
+5. **Verify the fix.** Repeat the original reproduction steps and run relevant existing tests. Check each acceptance criterion against the expected behavior. Record the expected and observed results, evidence, and any pending checks in `acceptance.md` or the repository's requested equivalent. Use the same inputs and data when comparing results before and after the fix. [Verify Acceptance](../skills/verify-acceptance/SKILL.md)
+6. **Hand off.** Answer the original report in language suited to the requester. Summarize the cause, fix, measured impact, verification evidence, and findings deferred with their reasons. Include any additional records the target repository requires.
+
+## Target Repository Setup
+
+Place a versioned copy of this workflow in the target repository and add a reference to it in the applicable `AGENTS.md`. Keep any linked Leprechaun resources available at their referenced paths or update the links to point to equivalent resources in the target repository. To start, point the agent to the bug report and ask it to follow the installed workflow. Use the agent's existing mechanism for loading repository skills.

@@ -2,12 +2,23 @@
 
 Leprechaun gives you a workflow for taking a feature from specification to acceptance with the agent you already use. Agree on acceptance criteria with the agent, let it implement the feature and run the available checks, then decide whether to accept the work based on the evidence.
 
+## Installation
+
+Open an agent session in the target repository and ask the agent to install Leprechaun. Give it the path to the [installation instructions](INSTALL.md) in your Pilotfish checkout and name the workflow you want to enable.
+
+> Read `/path/to/pilotfish/apps/leprechaun/INSTALL.md` and follow it to install Leprechaun in this repository with `bug-fix` enabled.
+
+The installable files live in `src/`.
+
+## Framework Resources
+
 | Directory | Role |
 | --- | --- |
-| `registry/` | Catalogs third-party tools, their sources, and supported agents. [Registry format](registry/README.md) |
-| `packs/` | Groups registry tools and skills that a repository can choose for a development context. [Pack format](packs/README.md) |
-| `skills/` | Provides reusable methods that a pack or workflow can reference. [Verify Acceptance](skills/verify-acceptance/SKILL.md) |
-| `workflows/` | Defines task stages, pack selection, expected outputs, and handoffs. [Workflow guide](workflows/README.md) |
+| `src/registry/` | Catalogs third-party tools, their sources, and supported agents. [Registry format](src/registry/README.md) |
+| `src/packs/` | Groups registry tools and skills that a repository can choose for a development context. [Pack format](src/packs/README.md) |
+| `src/skills/` | Provides reusable methods that a pack or workflow can reference. [Verify Acceptance](src/skills/verify-acceptance/SKILL.md) |
+| `src/workflows/` | Defines task stages, pack selection, expected outputs, and handoffs. [Workflow guide](src/workflows/README.md) |
+| `src/templates/` | Provides documents that workflows can use to record outputs. [Acceptance template](src/templates/acceptance.md) |
 
 ## How Workflows, Packs, Registry Entries, and Skills Fit Together
 
