@@ -1,0 +1,7 @@
+id: frontend
+description: Supports web frontend development and browser-based verification.
+
+dependencies:
+  registry:
+    - id: chrome-devtools
+      usage: Reproduce UI interactions, inspect browser errors, and capture screenshots, DOM snapshots, or console logs when they help verify acceptance criteria.

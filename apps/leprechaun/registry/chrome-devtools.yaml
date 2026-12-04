@@ -1,0 +1,20 @@
+id: chrome-devtools
+type: mcp
+description: Lets agents automate Chrome and inspect pages, console messages, and network requests.
+
+source:
+  repository: https://github.com/ChromeDevTools/chrome-devtools-mcp
+  package: chrome-devtools-mcp
+
+agents:
+  - codex
+  - claude-code
+
+docs: https://developer.chrome.com/docs/devtools/agents/get-started
+
+
+usage:
+  recommended_for:
+    - verification
+    - browser-debugging
+  availability_check: Open the task URL and confirm the expected content in a page snapshot.
