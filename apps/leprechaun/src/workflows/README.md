@@ -2,6 +2,8 @@
 
 A workflow describes how an agent takes a task from its starting point to a result someone can review. It defines the inputs, the order of the work, what each stage produces, and which decisions need human input. For example, Feature Development starts with a requirements note and ends with a change summary and an acceptance report. [Feature Development](feature-development.md)
 
+Use [Architecture Discussion](architecture-discussion.md) to investigate how a repository is organized or discuss how its design could evolve in a read-only session.
+
 ## How Workflows Use Packs
 
 Packs group tools and skills for a development context. The product repository can list the packs it uses, and a task can name the packs it needs. In Feature Development, the agent confirms the specification first so it can select packs based on the parts of the system affected and the acceptance criteria.

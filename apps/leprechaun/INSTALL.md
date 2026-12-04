@@ -33,7 +33,7 @@ Add a short section to the target repository's `AGENTS.md` and preserve its exis
 ```markdown
 ## Leprechaun
 
-For development tasks, read `leprechaun.yaml` and open the enabled workflow that applies to the task. Follow the repository's existing instructions for tests, commits, and deliverables.
+For development and repository architecture tasks, read `leprechaun.yaml` and open the enabled workflow that applies to the task. Follow the repository's existing instructions for tests, commits, and deliverables.
 
 Read the skills linked by the workflow and look up any packs relevant to the task. Check that referenced tools are available before relying on them. Report missing capabilities that affect the task.
 ```
@@ -41,5 +41,5 @@ Read the skills linked by the workflow and look up any packs relevant to the tas
 ## 4. Verify the installation
 
 1. Check that the entry point leads to the manifest and that each selected workflow and pack resolves to an installed file. Follow workflow links and pack references to confirm the corresponding local resources are present.
-2. Start a fresh agent session in the target repository and give it a task that matches an enabled workflow. Check that it finds the workflow from the repository instructions, follows the existing project rules, and attempts the first substantive workflow action. For Bug Fix, give the agent a bug report and check whether it attempts the first reproduction step.
+2. Start a fresh agent session in the target repository and give it a task that matches an enabled workflow. Check that it finds the workflow from the repository instructions, follows the existing project rules, and attempts the first substantive workflow action. For Bug Fix, give the agent a bug report and check whether it attempts the first reproduction step. For Architecture Discussion, ask where a known behavior is implemented and check that the agent traces it to the expected code in a read-only session.
 3. Report the source revision, installed path, selected workflows and packs, agent entry point, and verification results to the requester. Include any unavailable tools or checks still pending. Check external tools separately when a selected workflow needs them.

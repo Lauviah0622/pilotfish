@@ -8,7 +8,7 @@ Open an agent session in the target repository and ask the agent to install Lepr
 
 > Read `/path/to/pilotfish/apps/leprechaun/INSTALL.md` and follow it to install Leprechaun in this repository with `bug-fix` enabled.
 
-The installable files live in `src/`.
+The installable files live in `src/`. The [install E2E](e2e/install-e2e-test/README.md) exercises the agent-led installation and workflow discovery in a fixture repository.
 
 ## Framework Resources
 
