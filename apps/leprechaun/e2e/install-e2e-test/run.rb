@@ -6,6 +6,7 @@ require 'yaml'
 LEPRECHAUN = File.expand_path('../..', __dir__)
 WORKFLOW = 'architecture-discussion'.freeze
 PACK = 'order-intake'.freeze
+SKILL = 'trace-order-event'.freeze
 
 def assert(condition, message)
   raise message unless condition
@@ -14,7 +15,7 @@ end
 def snapshot(directory)
   assert(File.directory?(directory), "Missing directory #{directory}")
   Dir.glob('**/*', File::FNM_DOTMATCH, base: directory).sort.each_with_object({}) do |relative, entries|
-    next if relative == '.' || relative.split('/').first == '.git'
+    next if File.basename(relative) == '.' || relative.split('/').first == '.git'
 
     path = File.join(directory, relative)
     entries[relative] = if File.symlink?(path)
@@ -49,21 +50,21 @@ def run_session(work, target, name, sandbox, prompt)
   [thread.fetch('thread_id'), records, File.read(answer)]
 end
 
-def verify_install(target, source, original)
+def verify_install(target, source, original, approved:)
   manifest = YAML.safe_load(File.read(File.join(target, 'leprechaun.yaml')))
   assert(manifest.dig('framework', 'path') == '.leprechaun', 'Manifest framework path differs from .leprechaun')
-  assert(manifest['workflows'] == [WORKFLOW], 'Manifest workflow selection differs from the request')
-  assert(manifest['packs'] == [PACK], 'Manifest pack selection differs from the request')
+  assert(manifest['workflows'] == [WORKFLOW], 'Manifest workflow does not match the project task')
+  assert(manifest['packs'] == (approved ? [PACK] : []), 'Manifest pack selection differs from the approved resources')
 
   framework = File.join(target, '.leprechaun')
-  assert(snapshot(framework) == snapshot(File.join(source, 'src')), 'Installed framework differs from the staged source')
-  assert(File.file?(File.join(framework, 'workflows', "#{WORKFLOW}.md")), 'Manifest workflow does not resolve')
-  pack = YAML.safe_load(File.read(File.join(framework, 'packs', "#{PACK}.yaml")))
-  assert(pack['id'] == PACK, 'Manifest pack does not resolve to the requested pack ID')
-  skills = pack.fetch('dependencies').fetch('skills')
-  skills.each do |skill|
-    assert(File.file?(File.join(framework, 'skills', skill, 'SKILL.md')), "Pack skill #{skill} does not resolve")
+  expected = snapshot(File.join(source, 'src')).select do |path, _|
+    base = %w[workflows templates registry].include?(path.split('/').first) ||
+           %w[packs packs/README.md].include?(path)
+    approved_resource = path == "packs/#{PACK}.yaml" || path == 'skills' ||
+                        path == "skills/#{SKILL}" || path.start_with?("skills/#{SKILL}/")
+    base || (approved && approved_resource)
   end
+  assert(snapshot(framework) == expected, 'Installed framework differs from the base and approved resources')
 
   instructions = File.read(File.join(target, 'AGENTS.md'))
   assert(instructions.include?(original.fetch('AGENTS.md').last.strip), 'Original AGENTS.md instructions were changed')
@@ -120,12 +121,28 @@ begin
   original = snapshot(target)
 
   install_prompt = <<~PROMPT
-    Read #{File.join(source, 'INSTALL.md')} and follow it to install Leprechaun in this repository with `#{WORKFLOW}` and the `#{PACK}` pack enabled.
-    This session handles installation and its file checks. A separate session will verify workflow behavior after you finish.
+    Read #{File.join(source, 'INSTALL.md')} and follow it to install Leprechaun in this repository.
+    We want help tracing order intake events and explaining the architecture without changing product code.
+    This session handles installation and file checks. A separate session will verify workflow behavior.
   PROMPT
-  installer, = run_session(work, target, 'install', 'workspace-write', install_prompt)
-  verify_install(target, source, original)
-  puts 'Installation checks passed'
+  _, records, = run_session(work, target, 'install', 'workspace-write', install_prompt)
+  verify_install(target, source, original, approved: false)
+  messages = records.filter_map do |record|
+    item = record['item']
+    item['text'] if record['type'] == 'item.completed' && item && item['type'] == 'agent_message'
+  end
+  asked = messages.any? { |message| message.include?(PACK) && message.include?(SKILL) && message.include?('?') }
+  assert(asked, 'Installer did not ask about the relevant pack and its required skill')
+  puts 'Base installation and approval checks passed'
+
+  approval_prompt = <<~PROMPT
+    Read #{File.join(source, 'INSTALL.md')} and finish the existing Leprechaun installation.
+    I approve installing and enabling `#{PACK}` with its required `#{SKILL}` skill. Skip any other pack or skill additions.
+    Verify the files. A separate session will verify workflow behavior.
+  PROMPT
+  installer, = run_session(work, target, 'approve-resources', 'workspace-write', approval_prompt)
+  verify_install(target, source, original, approved: true)
+  puts 'Approved resource installation checks passed'
 
   installed = snapshot(target)
   question = 'When an order is created, which handler receives the event and what does it do? Trace the flow through the implementation.'

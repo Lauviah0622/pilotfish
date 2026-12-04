@@ -4,9 +4,9 @@ Leprechaun gives you a workflow for taking a feature from specification to accep
 
 ## Installation
 
-Open an agent session in the target repository and ask the agent to install Leprechaun. Give it the path to the [installation instructions](INSTALL.md) in your Pilotfish checkout and name the workflow you want to enable.
+Open an agent session in the target repository and give it the path to the installation instructions in your Pilotfish checkout. The agent configures `leprechaun.yaml` based on the project and the tasks you describe. It asks before installing any recommended packs or skills you have yet to approve. [Installation instructions](INSTALL.md)
 
-> Read `/path/to/pilotfish/apps/leprechaun/INSTALL.md` and follow it to install Leprechaun in this repository with `bug-fix` enabled.
+> Read `/path/to/pilotfish/apps/leprechaun/INSTALL.md` and follow it to install Leprechaun in this repository. We want a repeatable process for reproducing and fixing reported bugs.
 
 The installable files live in `src/`. The [install E2E](e2e/install-e2e-test/README.md) exercises the agent-led installation and workflow discovery in a fixture repository.
 
