@@ -1,6 +1,6 @@
 # Acceptance Report
 
-Copy this template next to the feature specification as `acceptance.md`. Replace the placeholders and repeat the criterion section for each agreed acceptance criterion.
+Use this template in the location specified by the workflow. By default, save it next to the specification as `acceptance.md`. Replace the placeholders and repeat the criterion section for each agreed acceptance criterion.
 
 - **Specification** · <path or link to the agreed specification>
 - **Verified implementation** · <commit or working-tree snapshot>

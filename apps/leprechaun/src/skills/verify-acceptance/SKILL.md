@@ -15,7 +15,7 @@ Assign one result to each criterion.
 
 Preserve the criterion IDs and wording. If a criterion needs to change, explain why and let the person who requested the feature decide. A passing test or successful build provides evidence only for the criteria it covers. After a fix, rerun the affected checks and update their results.
 
-Create or update `acceptance.md` alongside the specification. Use the template to record the criterion ID, result, and evidence for each check. [Acceptance report template](../../templates/acceptance.md)
+Record verification in the location specified by the workflow. By default, create or update `acceptance.md` alongside the specification. Use the template to record the criterion ID, result, and evidence for each check. [Acceptance report template](../../templates/acceptance.md)
 
 ## Evidence Requirements
 

@@ -2,6 +2,8 @@
 
 A workflow describes how an agent takes a task from its starting point to a result someone can review. It defines the inputs, the order of the work, what each stage produces, and which decisions need human input. For example, Feature Development starts with a requirements note and ends with a change summary and an acceptance report. [Feature Development](feature-development.md)
 
+Bug Fix starts with a reported symptom, keeps the records in the project's task tracker or a dedicated folder, and asks the requester to confirm the direction after investigation. [Bug Fix](bug-fix.md)
+
 Use [Architecture Discussion](architecture-discussion.md) to investigate how a repository is organized or discuss how its design could evolve in a read-only session.
 
 ## How Workflows Use Packs
