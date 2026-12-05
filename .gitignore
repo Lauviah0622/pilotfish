@@ -45,3 +45,7 @@ pnpm-debug.log*
 export
 dist
 out
+
+# serena
+
+.serena
