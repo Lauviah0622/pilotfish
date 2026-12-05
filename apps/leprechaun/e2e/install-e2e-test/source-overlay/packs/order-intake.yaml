@@ -1,6 +1,0 @@
-id: order-intake
-description: Provides architecture guidance for the order intake fixture.
-
-dependencies:
-  skills:
-    - trace-order-event
