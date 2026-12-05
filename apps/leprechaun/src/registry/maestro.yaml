@@ -1,0 +1,19 @@
+id: maestro
+type: mcp
+description: Lets agents inspect app screens and run repeatable YAML end-to-end flows using the MCP server bundled with Maestro CLI.
+
+source:
+  repository: https://github.com/mobile-dev-inc/maestro
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://docs.maestro.dev/get-started/maestro-mcp
+
+usage:
+  recommended_for:
+    - end-to-end-testing
+    - ui-regression-testing
+  availability_check: Call the Maestro list_devices tool and confirm the intended test target appears.

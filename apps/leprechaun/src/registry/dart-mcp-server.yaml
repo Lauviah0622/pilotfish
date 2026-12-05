@@ -1,0 +1,21 @@
+id: dart-mcp-server
+type: mcp
+description: Gives agents access to Dart and Flutter tooling for static analysis, tests, and debugging running apps.
+
+source:
+  repository: https://github.com/dart-lang/ai
+  package: dart_mcp_server
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://pub.dev/packages/dart_mcp_server
+
+usage:
+  recommended_for:
+    - dart-flutter-development
+    - static-analysis
+    - flutter-runtime-debugging
+  availability_check: Call analyze_files for a Dart file in the current project and confirm the server returns an analysis result.

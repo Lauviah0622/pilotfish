@@ -1,0 +1,20 @@
+id: dart-skills
+type: skill
+description: Provides official Dart agent skills for tasks such as unit testing, static analysis, API documentation, and package development.
+
+source:
+  repository: https://github.com/dart-lang/skills
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://github.com/dart-lang/skills#installation
+
+usage:
+  recommended_for:
+    - dart-development
+    - dart-unit-testing
+    - dart-package-maintenance
+  availability_check: Confirm the current agent can discover and read the SKILL.md for the Dart skill required by the task.

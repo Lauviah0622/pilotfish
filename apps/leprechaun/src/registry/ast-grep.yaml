@@ -1,0 +1,25 @@
+id: ast-grep
+type: cli
+description: Searches, lints, and rewrites code using syntax tree patterns.
+
+source:
+  repository: https://github.com/ast-grep/ast-grep
+
+install:
+  manager: homebrew
+  command: brew install ast-grep
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://formulae.brew.sh/formula/ast-grep
+  - https://ast-grep.github.io/guide/quick-start.html
+
+usage:
+  recommended_for:
+    - structural-code-search
+    - linting
+    - refactoring
+  availability_check: Run ast-grep --version and confirm it reports a version.

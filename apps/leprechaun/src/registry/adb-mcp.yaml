@@ -1,0 +1,19 @@
+id: adb-mcp
+type: mcp
+description: Lets agents interact with Android emulators and connected devices over ADB and inspect UI hierarchies, screenshots, and logcat.
+
+source:
+  repository: https://github.com/iksnerd/adb-mcp
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://github.com/iksnerd/adb-mcp#getting-started
+
+usage:
+  recommended_for:
+    - android-ui-verification
+    - android-device-debugging
+  availability_check: Call list_devices and capture a screenshot from the intended Android emulator or device.

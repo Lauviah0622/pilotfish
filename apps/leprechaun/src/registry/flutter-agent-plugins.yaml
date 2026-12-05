@@ -1,0 +1,20 @@
+id: flutter-agent-plugins
+type: plugin
+description: Provides Flutter development skills and Dart MCP configuration through plugins maintained by the Flutter team.
+
+source:
+  repository: https://github.com/flutter/agent-plugins
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://docs.flutter.dev/ai/get-started
+
+usage:
+  recommended_for:
+    - flutter-development
+    - flutter-widget-testing
+    - flutter-integration-testing
+  availability_check: Confirm the Dart and Flutter plugin is active in the current agent and the Flutter skill required by the task is available.

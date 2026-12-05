@@ -10,7 +10,8 @@ agents:
   - codex
   - claude-code
 
-docs: https://developer.chrome.com/docs/devtools/agents/get-started
+docs:
+  - https://developer.chrome.com/docs/devtools/agents/get-started
 
 
 usage:

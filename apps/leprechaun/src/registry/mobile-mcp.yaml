@@ -1,0 +1,20 @@
+id: mobile-mcp
+type: mcp
+description: Lets agents interact with and inspect iOS and Android apps on simulators, emulators, and connected devices.
+
+source:
+  repository: https://github.com/mobile-next/mobile-mcp
+  package: "@mobilenext/mobile-mcp"
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://github.com/mobile-next/mobile-mcp#installation-and-configuration
+
+usage:
+  recommended_for:
+    - mobile-ui-verification
+    - mobile-ui-debugging
+  availability_check: Call mobile_list_available_devices and confirm the intended simulator, emulator, or device appears.

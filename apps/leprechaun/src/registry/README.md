@@ -19,7 +19,8 @@ agents:
   - codex
   - claude-code
 
-docs: https://developer.chrome.com/docs/devtools/agents/get-started
+docs:
+  - https://developer.chrome.com/docs/devtools/agents/get-started
 
 usage:
   recommended_for:
@@ -33,5 +34,5 @@ usage:
 - `description` summarizes what the tool does in one sentence.
 - `source` describes where to get the tool. Include the details that apply to the source, such as a repository URL and a package name.
 - `agents` lists the agent IDs that can use this entry.
-- `docs` links to the tool's setup or usage documentation.
+- `docs` is a list of URLs for setup or usage documentation. Use a list even when there is only one URL.
 - `usage.recommended_for` lists tasks where the tool is useful. `usage.availability_check` describes a concrete way to confirm it works in the current environment.

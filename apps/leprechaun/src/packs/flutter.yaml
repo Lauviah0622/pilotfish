@@ -1,0 +1,19 @@
+id: flutter
+description: Supports Flutter app development, Dart analysis and testing, and verification on Android and iOS.
+
+dependencies:
+  registry:
+    - id: flutter-agent-plugins
+      usage: Use the relevant Flutter skills when designing widgets, changing layouts, or writing widget and integration tests.
+    - id: dart-skills
+      usage: Apply official Dart guidance when implementing Dart code, writing unit tests, or maintaining packages.
+    - id: dart-mcp-server
+      usage: Use the active Dart MCP server to analyze code, run tests, or inspect and hot reload a running Flutter app.
+    - id: mobile-mcp
+      usage: Reproduce UI interactions and inspect screens on the target Android or iOS device, emulator, or simulator.
+    - id: maestro
+      usage: Create or rerun YAML flows for repeatable end-to-end tests of user journeys.
+    - id: adb-mcp
+      usage: Inspect Android UI hierarchies or logcat when a Flutter issue involves Android-specific behavior.
+    - id: android-skills
+      usage: Consult the relevant official Android skill when changing native Android integration, Gradle setup, or app packaging.

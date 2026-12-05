@@ -1,0 +1,22 @@
+id: serena
+type: cli
+description: Lets agents navigate and edit code using symbols and references.
+
+source:
+  repository: https://github.com/oraios/serena
+  package: serena-agent
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://oraios.github.io/serena/02-usage/010_installation.html
+  - https://oraios.github.io/serena/02-usage/030_clients.html
+
+usage:
+  recommended_for:
+    - symbol-navigation
+    - reference-search
+    - refactoring
+  availability_check: Confirm Serena is connected in the agent's MCP client and can locate a known symbol in the active project.

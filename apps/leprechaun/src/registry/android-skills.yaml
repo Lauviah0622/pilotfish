@@ -1,0 +1,19 @@
+id: android-skills
+type: skill
+description: Provides Google's official agent skills for Android development tasks such as Compose, navigation, and build optimization.
+
+source:
+  repository: https://github.com/android/skills
+
+agents:
+  - codex
+  - claude-code
+
+docs:
+  - https://github.com/android/skills#install-android-skills
+
+usage:
+  recommended_for:
+    - android-development
+    - android-build-optimization
+  availability_check: Confirm the current agent can discover and read the SKILL.md for the Android skill required by the task.
