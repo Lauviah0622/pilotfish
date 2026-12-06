@@ -9,19 +9,34 @@ Compose a response that addresses the recipient's actual questions and accuratel
 
 ## Scope
 
-Use the original request, conversation context, available findings, evidence, and any authorized decisions or commitments. Use the requested language, audience, tone, and channel when provided; otherwise infer reasonable defaults from context.
+Use the requested language, audience, tone, and channel when provided. Otherwise infer reasonable defaults from context.
 
-This skill does not require an investigation, perform a fix, or authorize external communication. If evidence is missing, identify the gap and compose an appropriately limited response, or return the missing evidence needed to the calling agent.
+Look up existing evidence before drafting substantive answers. A new investigation, a fix, and external communication each require their own task scope.
 
 ## Procedure
 
 ### 1. Understand the request
 
-- Identify the recipient, their goal, and every explicit or implied question that materially affects that goal.
+- Identify the recipient and the decision or outcome they need. List each explicit question and any implied question that materially affects that outcome.
 - Distinguish what they reported from what has been independently established.
 - Identify any decision they need to make, operational impact, or immediate concern.
 
-### 2. Establish the evidence boundary
+### 2. Find evidence for each question
+
+Start with the original request and current conversation, including attachments, prior tool results, and decisions already made. Use issue IDs, names, exact error text, or other identifiers to find relevant sources and follow links to supporting records. Search the sources available in the environment that can answer the question.
+
+| Where to look | What it can establish |
+| --- | --- |
+| Conversation, task tracker, linked issues, and discussion threads | What was reported, decisions recorded there, current status, and links to supporting evidence |
+| Project documents, product specs, and decision records | Intended behavior, approved rules, acceptance criteria, and the scope of a decision |
+| Repository investigation notes, source code, tests, Git history, and pull requests | Reproduced causes, behavior in a specific revision, what changed, and open work |
+| Reproduction and acceptance records, test output, logs, traces, screenshots, exports, and release or deployment records | What was observed, for which input, version, and environment, and whether a fix reached the relevant environment |
+
+Treat an existing reply as a draft to check against its sources. Prefer direct records for material claims. Match the record to the subject, version, environment, and output in the question. A requirement supports expected behavior, a code change supports implementation, and an observed result supports only the scope that was verified.
+
+Stop when the relevant questions are supported or the remaining material gaps are clear. If accessible sources leave a gap, answer what you can and ask a focused question only when the requester can supply the missing information or decision.
+
+### 3. Establish the evidence boundary
 
 For each material question, determine whether the available information is:
 
@@ -33,7 +48,7 @@ Keep reported observations, observed system behavior, intended behavior, root ca
 
 Do not invent findings, citations, investigation activities, approvals, or commitments. If evidence conflicts, acknowledge the conflict rather than arbitrarily selecting a conclusion.
 
-### 3. Choose the response intent
+### 4. Choose the response intent
 
 Choose one or more intents as appropriate. Different questions in the same request may require different intents.
 
@@ -48,19 +63,19 @@ Choose one or more intents as appropriate. Different questions in the same reque
 
 Do not announce a defect, fix, or closure merely because it is suspected, planned, or implemented but unverified.
 
-### 4. Compose the response
+### 5. Compose the response
 
-- Lead with the answer, relevant finding, or current limitation. Address each material question separately when useful.
+- Answer each material question in the order the recipient raised it, unless their immediate decision calls for a different order. Lead each answer with the conclusion or current limitation, then give the evidence or next step that matters to the recipient. Use separate paragraphs or a short list for multiple questions.
 - Explain why only to the extent supported by evidence. Make consequential uncertainty explicit; omit speculative causes unless they help the recipient take an appropriate next step.
 - Use the recipient's terminology and appropriate technical depth. Prefer concise, natural language over generic acknowledgements, boilerplate, or unnecessary internal details.
 - Include relevant impact, next steps, or safe interim guidance when needed and supported. Do not present unauthorized operational guidance as policy.
-- Ask only for information that materially enables progress and cannot reasonably be obtained from existing sources. Explain why it is needed when useful. Avoid unnecessary sensitive information.
+- Include related findings when they explain an answer, change the recipient's decision, or respond to a request about broader impact.
 - Include references or supporting evidence when useful and appropriate for the audience. Do not expose internal logs, credentials, personal data, or other restricted information.
 - Do not promise ownership, follow-up, timelines, fixes, or outcomes unless supported by an authorized commitment. Do not imply that work is underway when it is not established.
 
 Use a structure appropriate to the request rather than imposing a fixed template. A concise answer may be sufficient.
 
-### 5. Review before delivery
+### 6. Review before delivery
 
 Check that:
 
