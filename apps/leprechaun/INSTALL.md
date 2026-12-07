@@ -6,9 +6,11 @@ These instructions are for the agent handling a Leprechaun installation request.
 
 1. Read the target repository's instructions and identify its technology stack and the tasks it wants Leprechaun to support.
 2. Locate `apps/leprechaun/src/` in the requested Pilotfish checkout or revision. If the request leaves the source open, use the Pilotfish checkout containing this file. Record the source, revision, and any working-tree changes included in the copy.
-3. From `apps/leprechaun/src/`, copy `workflows/`, `templates/`, `registry/`, and `packs/README.md` into `.leprechaun/` at the target repository root. Keep the relative paths. For example, `src/workflows/bug-fix.md` becomes `.leprechaun/workflows/bug-fix.md`. Install individual pack YAML files and skill directories in step 5.
+3. From `apps/leprechaun/src/`, copy `workflows/`, `assets/`, `registry/`, and `packs/README.md` into `.leprechaun/` at the target repository root. Keep the relative paths. For example, `src/workflows/bug-fix.md` becomes `.leprechaun/workflows/bug-fix.md`. Install individual pack YAML files and skill directories in step 5.
 
 For an existing installation, use the framework path in `leprechaun.yaml` and preserve local changes. Report any differences that need an update decision before replacing files.
+
+Capture Execution creates `.leprechaun/logs/` at the target repository root when it saves its first Execution Log. Preserve existing logs when updating the installation. [Capture Execution](src/skills/capture-execution/SKILL.md)
 
 ## 2. Configure the project
 

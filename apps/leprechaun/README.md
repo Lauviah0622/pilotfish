@@ -22,7 +22,7 @@ target-repo/
     ├── workflows/
     │   ├── bug-fix.md
     │   └── …
-    ├── templates/
+    ├── assets/
     │   ├── acceptance.md
     │   ├── bug-fix-plan.md
     │   └── reproduction.md
@@ -37,7 +37,7 @@ target-repo/
             └── SKILL.md
 ```
 
-The base installation copies `workflows/`, `templates/`, `registry/`, and `packs/README.md`. The root `leprechaun.yaml` lists the enabled workflows and packs. Pack YAML files and skill directories are added when approved, so a base install can have `packs: []` and no `skills/` directory. If the repository uses `CLAUDE.md` for Claude Code, it can reference the shared instructions with `@AGENTS.md`. [Installation instructions](INSTALL.md)
+The base installation copies `workflows/`, `assets/`, `registry/`, and `packs/README.md`. The root `leprechaun.yaml` lists the enabled workflows and packs. Pack YAML files and skill directories are added when approved, so a base install can have `packs: []` and no `skills/` directory. If the repository uses `CLAUDE.md` for Claude Code, it can reference the shared instructions with `@AGENTS.md`. [Installation instructions](INSTALL.md)
 
 ## Prompt Lifecycle
 
@@ -60,7 +60,7 @@ In the recorded `takehome` trial, a fresh Codex session received `BRIEF.pdf` and
 | `src/packs/` | Groups registry tools and skills that a repository can choose for a development context. [Pack format](src/packs/README.md) |
 | `src/skills/` | Provides reusable methods that a pack or workflow can reference. [Verify Acceptance](src/skills/verify-acceptance/SKILL.md) |
 | `src/workflows/` | Defines task stages, pack selection, expected outputs, and handoffs. [Workflow guide](src/workflows/README.md) |
-| `src/templates/` | Provides documents that workflows can use to record outputs. [Acceptance template](src/templates/acceptance.md) |
+| `src/assets/` | Provides documents that workflows and skills can use to record outputs. [Acceptance template](src/assets/acceptance.md) · [Execution Log template](src/assets/execution-log.md) |
 
 ## How Workflows, Packs, Registry Entries, and Skills Fit Together
 
