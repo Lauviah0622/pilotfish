@@ -10,6 +10,48 @@ Open an agent session in the target repository and give it the path to the insta
 
 The installable files live in `src/`. The [install E2E](e2e/install-e2e-test/README.md) exercises the agent-led installation and workflow discovery in a fixture repository.
 
+### Installed Directory Structure
+
+With the default `framework.path: .leprechaun`, a target repository has the following layout. This example shows the optional `frontend` pack and `verify-acceptance` skill after both have been approved and installed.
+
+```text
+target-repo/
+├── AGENTS.md
+├── leprechaun.yaml
+└── .leprechaun/
+    ├── workflows/
+    │   ├── bug-fix.md
+    │   └── …
+    ├── templates/
+    │   ├── acceptance.md
+    │   ├── bug-fix-plan.md
+    │   └── reproduction.md
+    ├── registry/
+    │   ├── chrome-devtools.yaml
+    │   └── …
+    ├── packs/
+    │   ├── README.md
+    │   └── frontend.yaml
+    └── skills/
+        └── verify-acceptance/
+            └── SKILL.md
+```
+
+The base installation copies `workflows/`, `templates/`, `registry/`, and `packs/README.md`. The root `leprechaun.yaml` lists the enabled workflows and packs. Pack YAML files and skill directories are added when approved, so a base install can have `packs: []` and no `skills/` directory. If the repository uses `CLAUDE.md` for Claude Code, it can reference the shared instructions with `@AGENTS.md`. [Installation instructions](INSTALL.md)
+
+## Prompt Lifecycle
+
+Once Leprechaun is installed, open an agent session in the target repository and describe the task. The prompt tells the agent what you want done and can point to an issue, a specification, or a behavior to investigate. The agent follows the workflow in the current session using the host agent's file and tool capabilities.
+
+> Investigate the issue reported in `BRIEF.pdf` and propose a fix.
+
+1. **Discover the workflow.** The repository's `AGENTS.md` directs the agent to `leprechaun.yaml`. The agent selects an enabled workflow that fits the request and opens `workflows/<id>.md` under the configured `framework.path`. With Bug Fix enabled, a bug report can start that workflow without naming Leprechaun. [Installation and agent entry point](INSTALL.md#3-add-an-agent-entry-point)
+2. **Read the inputs and resolve resources.** The agent reads the issue or other materials named in the prompt, follows the workflow's skill links, and selects relevant packs from those enabled for the repository. It looks up the selected packs' Registry entries and checks tool availability before relying on them. A standalone skill can be discovered through the repository's skill mechanism or an explicit link in `AGENTS.md`. [How workflows use packs](src/workflows/README.md#how-workflows-use-packs) · [Standalone skill setup](INSTALL.md#5-install-pack-dependencies-and-enable-packs)
+3. **Execute the current stage.** The agent follows the workflow and repository instructions, then records results and evidence in the workflow's designated location. In Bug Fix, the first turn records the report, attempts reproduction, and shares the investigation and proposed plan. [Bug Fix investigation](src/workflows/bug-fix.md#stage-1--investigate-and-refine-the-plan)
+4. **Hand off or resume.** The workflow defines what the agent returns and when it needs a decision from the requester. For Bug Fix, implementation begins after the requester explicitly authorizes the identified plan. To start implementation in a fresh session, point the agent to the tracked plan and authorize that revision. The agent verifies the fix and hands off the results with evidence. [Bug Fix execution](src/workflows/bug-fix.md#stage-2--execute-the-approved-plan)
+
+In the recorded `takehome` trial, a fresh Codex session received `BRIEF.pdf` and a stopping point, discovered the Bug Fix workflow and Verify Acceptance, and attempted the first reproduction step. The API connection failed, so the run reached workflow discovery and a reproduction attempt. [Trial notes](../../docs/todos/bug-fix-workflow/workflow-install.md#新-session-試跑)
+
 ## Framework Resources
 
 | Directory | Role |
