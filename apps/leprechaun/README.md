@@ -25,7 +25,9 @@ target-repo/
     ├── assets/
     │   ├── acceptance.md
     │   ├── bug-fix-plan.md
+    │   ├── execution-log.md
     │   └── reproduction.md
+    ├── logs/                      # Created when the first Execution Log is saved
     ├── registry/
     │   ├── chrome-devtools.yaml
     │   └── …
@@ -58,7 +60,7 @@ In the recorded `takehome` trial, a fresh Codex session received `BRIEF.pdf` and
 | --- | --- |
 | `src/registry/` | Catalogs third-party tools, their sources, and supported agents. [Registry format](src/registry/README.md) |
 | `src/packs/` | Groups registry tools and skills that a repository can choose for a development context. [Pack format](src/packs/README.md) |
-| `src/skills/` | Provides reusable methods that a pack or workflow can reference. [Verify Acceptance](src/skills/verify-acceptance/SKILL.md) |
+| `src/skills/` | Provides reusable methods that a pack or workflow can reference. [Verify Acceptance](src/skills/verify-acceptance/SKILL.md) · [Capture Execution](src/skills/capture-execution/SKILL.md) |
 | `src/workflows/` | Defines task stages, pack selection, expected outputs, and handoffs. [Workflow guide](src/workflows/README.md) |
 | `src/assets/` | Provides documents that workflows and skills can use to record outputs. [Acceptance template](src/assets/acceptance.md) · [Execution Log template](src/assets/execution-log.md) |
 

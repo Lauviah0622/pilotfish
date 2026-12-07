@@ -1,0 +1,17 @@
+{
+  "description": "Capture noteworthy Leprechaun execution experience at the end of a Codex turn.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -c 'if .stop_hook_active == false then {decision: \"block\", reason: \"Run $capture-execution by reading and following apps/leprechaun/src/skills/capture-execution/SKILL.md relative to the Git root. Evaluate the work just completed using the current conversation. Save a log only if there is a noteworthy observation. Session ID: \\(.session_id // \"unknown\"). Turn ID: \\(.turn_id // \"unknown\").\"} else {} end'",
+            "timeout": 5,
+            "statusMessage": "Checking for execution experience to record"
+          }
+        ]
+      }
+    ]
+  }
+}
