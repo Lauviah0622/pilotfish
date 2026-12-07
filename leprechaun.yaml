@@ -1,0 +1,15 @@
+framework:
+  path: .leprechaun
+
+packs: []
+
+skills:
+  - capture-execution
+  - compose-response
+  - verify-acceptance
+
+workflows:
+  - bug-fix
+  - feature-development
+  - architecture-discussion
+  - repository-understanding

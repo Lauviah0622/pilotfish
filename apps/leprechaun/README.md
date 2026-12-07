@@ -4,15 +4,35 @@ Leprechaun gives you a workflow for taking a feature from specification to accep
 
 ## Installation
 
-Open an agent session in the target repository and give it the path to the installation instructions in your Pilotfish checkout. The agent configures `leprechaun.yaml` based on the project and the tasks you describe. It asks before installing any recommended packs or skills you have yet to approve. [Installation instructions](INSTALL.md)
+Open an agent session in the target repository and give it the path to the installation instructions in your Pilotfish checkout. The agent installs all bundled skills and workflows and enables them in `leprechaun.yaml` by default. You choose which packs to install and enable. [Installation instructions](INSTALL.md)
 
 > Read `/path/to/pilotfish/apps/leprechaun/INSTALL.md` and follow it to install Leprechaun in this repository. We want a repeatable process for reproducing and fixing reported bugs.
 
 The installable files live in `src/`. The [install E2E](e2e/install-e2e-test/README.md) exercises the agent-led installation and workflow discovery in a fixture repository.
 
+### Command Line
+
+Run the script with Ruby 2.7 or later and a local Pilotfish checkout. The default target is the current directory. Use `--source` with the `apps/leprechaun/src/` directory of another checkout to select a different source.
+
+```sh
+ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb install --target /path/to/project
+ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb install --target /path/to/project --agent codex
+ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb install --target /path/to/project --pack frontend
+ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb update --target /path/to/project
+ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb check --target /path/to/project
+```
+
+`install` creates the initial manifest and agent entry point. Pass `--pack` at initial install or to add Packs to an existing installation. Use `--help` to see the available options.
+
+Use `install --agent codex` on a fresh or existing installation to register the Capture Execution Stop hook in `.codex/hooks.json`. The installer preserves other hooks and adds a single Leprechaun entry. The hook uses `jq` from Codex's `PATH` and finds the installed Skill through `leprechaun.yaml`. Review and trust the new hook in Codex's `/hooks` menu before it can run. [Codex hooks](https://learn.chatgpt.com/docs/hooks)
+
+**Updating overwrites local edits to matching resource files.** `update` copies every bundled Workflow, Skill, and Registry entry, including entries unused by any Pack. It also refreshes bundled assets, the Pack guide, and the definitions of already installed Packs available in the source. It uses the existing `framework.path` and enabled resource lists. It writes `leprechaun.yaml` only to add missing fields required by the manifest format.
+
+`check` validates the installed manifest references and enabled Pack dependencies without writing files. Check third-party CLI, MCP, plugin, and skill availability in the agent session that will use them.
+
 ### Installed Directory Structure
 
-With the default `framework.path: .leprechaun`, a target repository has the following layout. This example shows the optional `frontend` pack and `verify-acceptance` skill after both have been approved and installed.
+With the default `framework.path: .leprechaun`, a target repository has the following layout after the requester selects the optional `frontend` pack.
 
 ```text
 target-repo/
@@ -35,11 +55,15 @@ target-repo/
     │   ├── README.md
     │   └── frontend.yaml
     └── skills/
+        ├── capture-execution/
+        │   └── SKILL.md
+        ├── compose-response/
+        │   └── SKILL.md
         └── verify-acceptance/
             └── SKILL.md
 ```
 
-The base installation copies `workflows/`, `assets/`, `registry/`, and `packs/README.md`. The root `leprechaun.yaml` lists the enabled workflows and packs. Pack YAML files and skill directories are added when approved, so a base install can have `packs: []` and no `skills/` directory. If the repository uses `CLAUDE.md` for Claude Code, it can reference the shared instructions with `@AGENTS.md`. [Installation instructions](INSTALL.md)
+The base installation copies `workflows/`, `skills/`, `assets/`, `registry/`, and `packs/README.md`. The root `leprechaun.yaml` lists enabled resources under `workflows`, `skills`, and `packs`. A base install with no selected packs uses `packs: []`. If the repository uses `CLAUDE.md` for Claude Code, it can reference the shared instructions with `@AGENTS.md`. [Installation instructions](INSTALL.md)
 
 ## Prompt Lifecycle
 
@@ -47,8 +71,8 @@ Once Leprechaun is installed, open an agent session in the target repository and
 
 > Investigate the issue reported in `BRIEF.pdf` and propose a fix.
 
-1. **Discover the workflow.** The repository's `AGENTS.md` directs the agent to `leprechaun.yaml`. The agent selects an enabled workflow that fits the request and opens `workflows/<id>.md` under the configured `framework.path`. With Bug Fix enabled, a bug report can start that workflow without naming Leprechaun. [Installation and agent entry point](INSTALL.md#3-add-an-agent-entry-point)
-2. **Read the inputs and resolve resources.** The agent reads the issue or other materials named in the prompt, follows the workflow's skill links, and selects relevant packs from those enabled for the repository. It looks up the selected packs' Registry entries and checks tool availability before relying on them. A standalone skill can be discovered through the repository's skill mechanism or an explicit link in `AGENTS.md`. [How workflows use packs](src/workflows/README.md#how-workflows-use-packs) · [Standalone skill setup](INSTALL.md#5-install-pack-dependencies-and-enable-packs)
+1. **Discover the workflow.** The repository's `AGENTS.md` directs the agent to `leprechaun.yaml`. The agent selects an enabled workflow that fits the request and opens `workflows/<id>.md` under the configured `framework.path`. With Bug Fix enabled, a bug report can start that workflow without naming Leprechaun. [Installation and agent entry point](INSTALL.md#2-install-or-update)
+2. **Read the inputs and resolve resources.** The agent reads the issue or other materials named in the prompt, follows the workflow's skill links, and selects relevant packs from those enabled for the repository. It looks up the selected packs' Registry entries and checks tool availability before relying on them. The manifest's `skills` list also makes standalone skills discoverable. [How workflows use packs](src/workflows/README.md#how-workflows-use-packs) · [Agent entry point](INSTALL.md#2-install-or-update)
 3. **Execute the current stage.** The agent follows the workflow and repository instructions, then records results and evidence in the workflow's designated location. In Bug Fix, the first turn records the report, attempts reproduction, and shares the investigation and proposed plan. [Bug Fix investigation](src/workflows/bug-fix.md#stage-1--investigate-and-refine-the-plan)
 4. **Hand off or resume.** The workflow defines what the agent returns and when it needs a decision from the requester. For Bug Fix, implementation begins after the requester explicitly authorizes the identified plan. To start implementation in a fresh session, point the agent to the tracked plan and authorize that revision. The agent verifies the fix and hands off the results with evidence. [Bug Fix execution](src/workflows/bug-fix.md#stage-2--execute-the-approved-plan)
 
@@ -83,3 +107,7 @@ After confirming the specification, the agent chooses the relevant packs from th
 
 For example, a full-stack repository may select frontend and backend packs. For a search UI change, the agent can select the frontend pack, look up `chrome-devtools` in the Registry, and use the browser to check the agreed behavior. Verify Acceptance guides the agent in recording the evidence, and the workflow calls for handing off `acceptance.md` with the change summary. A change that also affects the search API contract may use both packs within the same workflow.
 
+## TBD
+
+- Version lock for Leprechaun installations and updates. Defer the lock format and enforcement to a future iteration.
+- Claude Code Stop hook installation and verification. Confirm its configuration and behavior in a Claude Code session.
