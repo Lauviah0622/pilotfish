@@ -1,0 +1,19 @@
+{
+  "name": "leprechaun",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "test": "node --test e2e/install-e2e-test/install_test.js"
+  },
+  "dependencies": {
+    "fs-ext": "^2.1.1",
+    "yaml": "^2.8.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["fs-ext"]
+  }
+}

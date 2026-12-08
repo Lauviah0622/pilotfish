@@ -12,14 +12,20 @@ The installable files live in `src/`. The [install E2E](e2e/install-e2e-test/REA
 
 ### Command Line
 
-Run the script with Ruby 2.7 or later and a local Pilotfish checkout. The default target is the current directory. Use `--source` with the `apps/leprechaun/src/` directory of another checkout to select a different source.
+Use Node.js 22 or later and pnpm 10.14.0 with a local Pilotfish checkout on a system that supports POSIX directory locks. Install the CLI dependencies in the Pilotfish checkout. The native file-locking dependency builds with Python 3, Make, and a C/C++ toolchain.
 
 ```sh
-ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb install --target /path/to/project
-ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb install --target /path/to/project --agent codex
-ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb install --target /path/to/project --pack frontend
-ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb update --target /path/to/project
-ruby /path/to/pilotfish/apps/leprechaun/leprechaun.rb check --target /path/to/project
+pnpm --dir /path/to/pilotfish/apps/leprechaun install --frozen-lockfile
+```
+
+Run the CLI from the target repository or pass an explicit target path. The default target is the current directory. Use `--source` with the `apps/leprechaun/src/` directory of another checkout to select a different source.
+
+```sh
+node /path/to/pilotfish/apps/leprechaun/leprechaun.js install --target /path/to/project
+node /path/to/pilotfish/apps/leprechaun/leprechaun.js install --target /path/to/project --agent codex
+node /path/to/pilotfish/apps/leprechaun/leprechaun.js install --target /path/to/project --pack frontend
+node /path/to/pilotfish/apps/leprechaun/leprechaun.js update --target /path/to/project
+node /path/to/pilotfish/apps/leprechaun/leprechaun.js check --target /path/to/project
 ```
 
 `install` creates the initial manifest and agent entry point. Pass `--pack` at initial install or to add Packs to an existing installation. Use `--help` to see the available options.

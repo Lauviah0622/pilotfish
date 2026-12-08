@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "true", "statusMessage": "Cart fixture session started" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "true", "statusMessage": "Cart fixture session stopped" }
+        ]
+      }
+    ]
+  }
+}

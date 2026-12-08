@@ -1,0 +1,8 @@
+{
+  "name": "leprechaun-cart-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/cart.test.js"
+  }
+}
