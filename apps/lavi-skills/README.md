@@ -1,9 +1,10 @@
 # Lavi Skills
 
-個人工作方法的原始碼。用 `$worktree` 從本機 main 開新工作區，完成任務後預設驗證並提交。當次指示可覆寫預設行為。
+個人工作方法的原始碼。用 `$worktree` 從本機 main 開新工作區，完成任務後預設驗證並提交。用 `$worktree local` 從目前 checkout 的分支最新提交出發。未提交的修改留在原工作區。若 HEAD 處於 detached 狀態，請用 `from <branch>` 指定分支。
 
 ```text
 $worktree 修正 Coffee Widget 日期問題
+$worktree local 調整 Home 測試
 $worktree from develop 調整登入流程
 $worktree 研究資料庫架構，先不要修改
 ```
@@ -21,5 +22,5 @@ node apps/skills-manager/dist/skills.js diff --source apps --root lavi-skills --
 ## 驗收
 
 - AC-01 限定部署 lavi-skills，來源與全域副本一致，Codex 能找到 $worktree。
-- AC-02 從本機 main 或指定分支建立獨立工作區，避開撞名並保留原工作區修改。
+- AC-02 從本機 main、目前分支或指定分支建立獨立工作區，避開撞名並保留原工作區修改。
 - AC-03 缺少指定分支時停止，研究任務遵守唯讀指示，實作任務預設驗證並提交。

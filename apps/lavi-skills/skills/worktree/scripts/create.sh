@@ -9,6 +9,13 @@ if [[ ! $slug =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]]; then
 fi
 
 root=$(git rev-parse --show-toplevel)
+if [[ $base == --current ]]; then
+  if ! base=$(git symbolic-ref --quiet --short HEAD); then
+    echo "Detached HEAD: specify a base branch" >&2
+    exit 1
+  fi
+fi
+
 git check-ref-format "refs/heads/$base"
 if ! git show-ref --verify --quiet "refs/heads/$base"; then
   echo "Local branch not found: $base" >&2
@@ -28,4 +35,4 @@ while :; do
 done
 
 git worktree add -b "$branch" "$path" "refs/heads/$base"
-printf 'Worktree: %s\nBranch: %s\n' "$path" "$branch"
+printf 'Worktree: %s\nBranch: %s\nBase: %s\n' "$path" "$branch" "$base"
