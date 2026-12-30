@@ -2,6 +2,8 @@
 
 Leprechaun gives you a workflow for taking a feature from specification to acceptance with the agent you already use. Agree on acceptance criteria with the agent, let it implement the feature and run the available checks, then decide whether to accept the work based on the evidence.
 
+For the internal Pilotfish trial, see the [M1 implementation plan](docs/implementation-plan.md) and [collaboration proposal](docs/README.md).
+
 ## Installation
 
 Open an agent session in the target repository and give it the path to the installation instructions in your Pilotfish checkout. The agent installs all bundled skills and workflows and enables them in `leprechaun.yaml` by default. You choose which packs to install and enable. [Installation instructions](INSTALL.md)
