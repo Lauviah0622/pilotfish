@@ -52,7 +52,7 @@
 - [ ] 接下來應該要定義出每個部分理想的架構，看看現在有什麼需要調整的部分 
 	- 是不是還有其他 invocation 的可能性呢？不過這應該也是基於前面的架構大概加上去
 	- [ ] 面對 todo 類型的 md，好像要有個 action 的 block，可以較他去處理事情，然後反而只是把結果放在同一個 block 裡面
-- [ ] build process  [skill-build-process](docs/todos/skill-build-process.md)
+- [ ] build process  [skill-build-process](skill-build-process.md)
 
 ### misc
 
