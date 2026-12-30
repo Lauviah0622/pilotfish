@@ -6,4 +6,4 @@ Use the manifest's `skills` list to discover task-relevant skills, including sta
 
 ## Pilotfish collaboration trial
 
-For Leprechaun M1, start with the [project handbook](docs/README.md) and [tracked procedures](apps/leprechaun/foundation/README.md). Use the source workflows under apps/leprechaun/src when the installed copy is absent. Follow the trial's evidence location for trial tasks. Check the task and relevant decisions before editing.
+For Leprechaun, start with the [project handbook](docs/README.md) and [tracked procedures](apps/leprechaun/foundation/README.md). Use the source workflows under apps/leprechaun/src when the installed copy is absent. Follow the trial's evidence location for trial tasks. Check the task and relevant decisions before editing.

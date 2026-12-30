@@ -1,6 +1,8 @@
-# M1　Pilotfish 用自己的協作方法開發 Leprechaun
+# Leprechaun 交付計畫
 
-2026-12-30 確認方向 · 待實作與驗證 · [討論紀錄](../../../docs/journal/20261230.md) · [架構提案](README.md) · [Ubin 盤點](ubin-inventory.md)
+2026-12-30 · [M1 結案紀錄](../../../docs/tasknotes/M1.md) · [M2 接手任務](../../../docs/tasknotes/M2.md) · [討論紀錄](../../../docs/journal/20261230.md) · [架構提案](README.md) · [Ubin 盤點](ubin-inventory.md)
+
+## M1　Pilotfish 用自己的協作方法開發 Leprechaun
 
 ## 目標與範圍
 
@@ -76,11 +78,25 @@ Workflow 定義要完成的工作與可觀察結果。Project Policy 決定誰�
 | DS-02 討論與決策 | 提出一個流程問題，約定複查後跨 Session 接續。定案時能追溯理由、找到更新後的正式文件，且沒有重複追蹤 |
 | DS-03 工作管理 | 建立父子任務，記錄一項通過與一項待驗證結果，同步後讀回關係與狀態。重跑不重複建單，不提前完成父任務 |
 | DS-04 開發與交接 | 用這套方法完成一項真實工作，優先採用 TaskNotes 整合。另一個 Session 或 worktree 能從規格接續到複驗，找到唯一的驗收紀錄 |
-| DS-05 工具解耦 | 以同一項流程變更比較個人與多人分工，再固定團隊規則，以另一種任務工具作紙上推演。確認審批、權限不足與他人已更新的情況都能描述，無須改寫共用流程 |
+| DS-05 單人工作流程 | 以 DS-03 為例，單人能用 TaskNotes 查重、記錄驗收結果、保留待驗證狀態並在接手後讀回。共用流程描述工作目的與結果，工具指令由 TaskNotes 操作指引維護。 |
 
-先完成 DS-01 與 DS-02，再以 DS-03 的實作驗證 DS-04，最後對照 DS-05。第二套系統僅推演，不宣稱已完成串接。
+先完成 DS-01 與 DS-02，再以 DS-03 的實作驗證 DS-04，最後對照 DS-05。團隊使用 TaskNotes 與改用 GitHub Issues 兩種情境，待有實際多人協作需求時再新增流程與驗收。見[範圍決策](../../../docs/journal/20261230.md#ds-05-多人協作何時納入)。
 
 交付前執行 TaskNotes 臨時 vault 測試與 Leprechaun 的 pnpm test 安裝、更新 E2E。檢查文件連結、Skill 的相對路徑與跨專案名稱，確認舊待辦、產品文件及驗收歷史仍可讀。未實測項目標為待驗證，不能以提交紀錄替代。
+
+## M2 跨 repo 初始化
+
+使用者在目標 repo 選擇需要的工作方法，初始化後開啟新的 Codex Session，就能從專案入口開始工作。既有專案要保留原本的指引與資料。
+
+[現有 install](../INSTALL.md) 已能指定目標、選用 Workflow、Skill 和 Pack，建立 manifest 與 Agent 入口。M1 的 [foundation](../foundation/README.md) 還在 Pilotfish 內試用。M2 要釐清如何將這些協作方法納入選用與安裝。
+
+### 操作構想（待討論）
+
+1. 進入目標 repo，執行類似 `leprechaun init` 的操作。比較擴充既有 install 與新增 init 兩種入口。
+2. 選擇協作能力（專案手冊、Journal、決策追蹤、任務管理、Session 交接）、開發流程（功能開發、修錯、架構討論）、獨立 Skill 與工具整合（例如 TaskNotes）。選單分組、預設值和依賴處理待定。
+3. 確認會建立或更新的內容，完成後查到啟用清單。開新 Session，從 AGENTS.md 找到已選方法，實際完成一項工作。
+
+第一個候選驗收案例是在另一個 repo 選用任務管理與 TaskNotes，讓新 Session 建立並讀回一筆任務。再以已有 AGENTS.md 和專案筆記的 repo 檢查原內容是否保留、重跑是否重複寫入。下一個 Session 與使用者確認交付範圍與 AC。
 
 ## 後續方向
 

@@ -1,6 +1,6 @@
 # Pilotfish 開發手冊
 
-從 [Leprechaun 產品規格](../apps/leprechaun/docs/product/README.md) 找到本次交付與驗收條件。從 [M1 任務](tasknotes/M1.md) 查目前工作，從 [討論紀錄](journal/20261230.md) 回看理由。其他 app 的工作沿用[既有待辦](todos/todos.md)。
+Leprechaun 下一個 Session 從 [M2 任務](tasknotes/M2.md) 接手跨 repo 初始化。參考[產品規格](../apps/leprechaun/docs/product/README.md)、[M1 結案紀錄](tasknotes/M1.md)與[討論理由](journal/20261230.md)。其他 app 的工作沿用[既有待辦](todos/todos.md)。
 
 各 app 維護產品規格、工程決策與交付邊界。共用的每日討論和任務放在 docs。先讀[文件指引](AGENTS.md)與[協作方法](../apps/leprechaun/foundation/README.md)。使用 [TaskNotes](../apps/leprechaun/foundation/tasknotes/README.md) 查詢和更新工作。
 
