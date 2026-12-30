@@ -90,7 +90,7 @@ test('fresh install and add a Pack', t => {
   const cartTests = execFileSync(process.execPath, ['--test', 'test/cart.test.js'], {
     cwd: target, env, encoding: 'utf8', timeout: 5000,
   })
-  assert.match(cartTests, /^# pass 2$/m)
+  assert.match(cartTests, /^(?:#|ℹ) pass 2$/m)
 })
 
 test('update overwrites resources and preserves the manifest', t => {
