@@ -5,15 +5,22 @@ tags:
 - task
 id: fb67a045-49d3-44c4-8dc6-b4a952776b99
 dateCreated: '2026-12-31T04:22:21.851+00:00'
-dateModified: '2026-12-31T04:28:03.079+00:00'
+dateModified: '2026-12-31T05:00:03.449+00:00'
 ---
 # Leprechaun Redesign · Goal 1
 
-**交接狀態**　2026-12-31 Goal 1 三階段規劃與審查已完成，停在 Phase 3，任務留待使用者確認。請先讀[首個 Milestone](../../apps/leprechaun/docs/product/redesign-first-milestone.md)末尾三項取捨。未授權 Goal 2，勿自動接續。
+**交接狀態**　Goal 1 已完成 Phase 1～3，使用者已確認首版方向。另開 Session，等使用者啟動 Goal 2。尚未開始架構或實作。
 
 ## 新 Session 從這裡開始
 
-在 `codex/ubin-workflow-discussion` 核對分支、工作區與下表。使用者要求「建立 Goal 1」時，先查目前執行緒的 Goal，避免重建。以本任務的範圍與停點為目標，從第一個未完成步驟接續。只讀當階段必要資料，無需重播對話或重做研究。
+在 `codex/ubin-workflow-discussion` 核對工作區與提交 d3ccd33、10732eb、8776829。以下決定優先於 Phase 2、3 草案。啟動後先同步 [Features](../../apps/leprechaun/docs/product/redesign-features.md) 和[首個 Milestone](../../apps/leprechaun/docs/product/redesign-first-milestone.md) 的範圍、案例與排除項，不重做 Goal 1。
+
+- 首版要能直接用於 Pilotfish。可選 Collaboration、Journal、Task Management（TaskNotes）、Progress Sync、Session Handoff。工作方法、專案規則與工具分開。
+- 使用者親自執行 `leprechaun init`，互動選用、預覽差異、確認後才整合既有 Agent 入口與設定。保留原有規則和資料，衝突不靜默覆蓋。
+- 初始化後另開 AI Session，由 AI 自主盡可能遷移指定範圍，不必先提交計畫或逐筆等核准。保留原件及未處理的 legacy，讓使用者日後自行查找。存疑內容不猜狀態、不阻塞使用。提供簡短結果與 legacy 位置。舊草案的兩種選項、單筆核准引用與排除批次遷移均已被取代。
+- Goal 2 建議半自主執行，依序做規格同步、架構、拆任務、實作與驗證。以測試副本驗收，交付 CLI 和試用步驟後停下。不要替使用者初始化或遷移真實 Pilotfish，不 push、不合併 main。
+
+## Goal 1 歷史紀錄
 
 | 階段 | 完成條件 | 進度與報告 |
 | --- | --- | --- |
