@@ -1,5 +1,7 @@
 # Leprechaun 產品規格
 
+重新規劃請讀 [Redesign Features](redesign-features.md)。以下保留原 M1、M2 的規格脈絡。
+
 [討論來源](../../../../docs/journal/20261230.md)顯示專案需要自主選用方法、保留在地改動與回饋經驗。多人分工的適用性仍待驗證。依[盤點](../ubin-inventory.md)拆出以下故事，供各能力與流程獨立引用。
 
 - US-01　我想讓新專案有共同的工作入口，方便接手。
