@@ -92,3 +92,27 @@
 `adaptive`、`agp-9-upgrade`、`android-cli`、`android-for-cars-parked-apps`、`android-intent-security`、`android-jni-security`、`android-permissions-security`、`android-profiler`、`anr-audit-and-fix`、`appfunctions`、`camerax`、`credential-holder`、`credential-issuer`、`credential-verifier`、`display-glasses-with-jetpack-compose-glimmer`、`edge-to-edge`、`engage-sdk-integration`、`glance-appwidget-updates-and-memory`、`glance-canonical-layouts`、`ink-app-builder`、`ink-custom-brush-builder`、`ios-to-android`、`jetpack-compose-performance`、`leanback-to-compose-tv-migration`、`litert-lm`、`litert-runtime`、`media3-cast-integration`、`migrate-xml-views-to-jetpack-compose`、`ml-kit-genai-prompt-api`、`mlkit-agent-api`、`navigation-3`、`navigation-event`、`phone-number-verification`、`play-billing-library-version-upgrade`、`play-policy-insights`、`projected-hardware`、`r8-analyzer`、`restore-credentials`、`testing-setup`、`verified-email`、`wear-compose-m3`、`wear-widgets`。
 
 **移植前需清理的例子**　`feature-development` 和 `start-implementation` 的描述仍提及 GPU Job Monitor。直接搬移可能讓 Agent 錯過觸發情境。逐一檢查專案名稱、相對連結、共用腳本、驗收位置與提交權限，並用另一個專案的任務測試。
+
+## 4　Redesign 選用判準
+
+2026-12-31 補充。前文保留原盤點。以下按「單獨採用時能交付什麼」判斷依賴。可以直接提供等價資料，無須先安裝產生它的流程。涉及寫入時都要知道目的地、有權限並能讀回，否則只交草稿，明示未寫入。
+
+| 可獨立採用的方法與最小結果 | 必要條件與缺少時的停點 | 選配工具 | 專案自行決定 |
+| --- | --- | --- | --- |
+| 協作與交接，列出可接續的一步 | 缺授權只討論。缺版本或工作區就不能聲稱對方可重現修改 | Git、worktree | 主分支政策、模型偏好 |
+| 知識整理，找到規則主文件 | 缺入鏈與附件清單可做索引，不能確認搬移完整 | Obsidian、搜尋工具 | 目錄、命名、封存地 |
+| Journal，保留一次討論的理由 | 缺上下文不能代填理由。無法重讀現稿就停止合併 | Markdown 編輯器 | 日期、語言、每日多題 |
+| 決策追蹤，區分提案與定案 | 需可引用的原問題，缺決策人確認不能改正式規則。約定複查才需追蹤位置 | 標籤、TaskNotes | 誰定案、何時排程 |
+| 任務管理，建立可驗收工作 | 缺範圍或完成條件只擬草稿，無法查重就暫緩建立。找不到唯一父項時不掛關係 | TaskNotes CLI | 欄位、編號、狀態 |
+| 進度同步，比對工作與證據 | 無任務可摘要。缺唯一匹配或相應證據不能改該項，未授權不能結案 | diff、任務後端 | 觸發點、父項結案權 |
+| 提交，形成一筆可追溯變更 | Git 提交需要儲存庫、可辨識的差異與暫存範圍，混入他人變更先停 | worktree、同步 Skill | 是否先同步、是否推送 |
+| 研究與需求，保留可追溯的觀察 | 無原始材料只能列假設，不能宣稱來自訪談 | 逐字稿工具 | INT、RF、US、SC 編號 |
+| Feature 與路徑走查，可分別說明行為或走完案例 | 缺預期結果無法判斷行為對錯，缺起點無法重走路徑 | Canvas、畫稿工具 | 是否獨立寫 UF、署名與共用元件審批 |
+| 里程碑規劃，圈定一次能用的範圍 | 缺使用目的與可觀察終點無法判定交付，案例可內嵌 | 文件、任務清單 | 是否另拆 DS |
+| 工程與驗收，按條件留下結果 | 缺介面約定不能判斷相容性。缺對應環境、版本或實測只能列待驗 | Flutter、裝置、測試框架 | 技術棧、驗收主紀錄 |
+
+### 用反例檢查拆分
+
+- 只選決策追蹤。Ubin 的 `docs/journal/20261228.md` 記錄「先評分、日後才補睡眠」。若要求已有睡眠 Entry 就無法操作。`a6036d2` 同步修正 Feature、資料模型、詞彙與研究解讀。可移植的是用反例找出受影響的文件，日期歸屬留給 Ubin。別的專案可直接從 issue 取得反例。
+- 只做交接。舊 Widget 路徑失效時，從 Ubin `f38cc43` 的搬移紀錄找回 `docs/archive/m2-add-observation/tasks/調整 Widget UI.md` 原件。記錄舊證據適用的版本，現版另列待驗。若只有未提交的工作區結果，交接時明列缺哪些檔案，不能保證新 checkout 可重現。
+- 只做進度同步。驗證通過可記結果，父項仍有未驗條件就保留狀態。若只有 Journal 且沒選任務管理，留下待追蹤問題即可，不自動建立任務。

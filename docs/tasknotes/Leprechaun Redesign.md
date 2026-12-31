@@ -1,15 +1,15 @@
 ---
-status: open
+status: in-progress
 priority: normal
 tags:
 - task
 id: fb67a045-49d3-44c4-8dc6-b4a952776b99
 dateCreated: '2026-12-31T04:22:21.851+00:00'
-dateModified: '2026-12-31T04:22:21.851+00:00'
+dateModified: '2026-12-31T04:25:25.094+00:00'
 ---
 # Leprechaun Redesign · Goal 1
 
-**交接狀態**　2026-12-31 已備妥交接。等待使用者啟動 Goal 1，尚未開始 Phase 1。主 Agent 負責規劃與審查整合，使用者在 Phase 3 後決定是否實作。
+**交接狀態**　2026-12-31 已完成 Phase 1，接續 Phase 2。以本任務追蹤 Goal 1。
 
 ## 新 Session 從這裡開始
 
@@ -17,7 +17,7 @@ dateModified: '2026-12-31T04:22:21.851+00:00'
 
 | 階段 | 完成條件 | 進度與報告 |
 | --- | --- | --- |
-| 1 · Ubin 工作方法 | 依[既有盤點](../../apps/leprechaun/docs/ubin-inventory.md)補缺口。區分可獨立採用、必要依賴、選配工具與專案慣例。必要依賴需說明缺少時哪步不能完成。 | 待開始 |
+| 1 · Ubin 工作方法 | 依[既有盤點](../../apps/leprechaun/docs/ubin-inventory.md)補缺口。區分可獨立採用、必要依賴、選配工具與專案慣例。必要依賴需說明缺少時哪步不能完成。 | [完成 · 報告 1](../../apps/leprechaun/docs/reports/redesign-phase-1.md) |
 | 2 · Features | 描述能力、預期行為、邊界與例子。涵蓋選用、初始化、AI 遷移、日常使用、本地調整及經驗回饋，區分首版和後續。 | 待開始 |
 | 3 · 首個 Milestone | 規劃在 Pilotfish 根目錄執行 `leprechaun init` 後開始使用的最小範圍。列出可觀察的驗收案例、排除項與待決取捨，說明 AI 遷移驗證到哪一步。 | 待開始 |
 
