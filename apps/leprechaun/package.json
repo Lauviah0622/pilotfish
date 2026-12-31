@@ -7,7 +7,7 @@
   },
   "packageManager": "pnpm@10.14.0",
   "scripts": {
-    "test": "node --test e2e/install-e2e-test/install_test.js"
+    "test": "node --test e2e/init.test.js e2e/install-e2e-test/install_test.js"
   },
   "dependencies": {
     "fs-ext": "^2.1.1",

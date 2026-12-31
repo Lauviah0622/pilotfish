@@ -4,6 +4,19 @@ Leprechaun gives you a workflow for taking a feature from specification to accep
 
 For the internal Pilotfish trial, see the [M1 implementation plan](docs/implementation-plan.md) and [collaboration proposal](docs/README.md).
 
+## Pilotfish personal trial
+
+From the Pilotfish repository root on the Goal 2 branch, use Node 22+ with the dependencies described below. Run the install line only if dependencies are missing.
+
+```sh
+pnpm --dir apps/leprechaun install --frozen-lockfile
+PATH="$PWD/apps/leprechaun/bin:$PATH" leprechaun init
+```
+
+Choose numbers separated by spaces or `a` for all five. Inspect the proposed files, including existing rules. Use `b` to change selection, `c` for conflicting instructions, Enter to cancel or `y` to confirm. Resolve reported conflicts manually before retrying. Reruns add methods and preserve local rules in `docs/leprechaun/local.md`. Review any partial changes with `git status -u` and `git diff` before retrying.
+
+Open a fresh AI session in the same checkout. Give it the scope you want migrated, for example “請從 AGENTS.md 開始，依 docs/leprechaun/migration.md 自主遷移 docs/todos/todos.md 的 Contract tests 一節，回報接續索引與 legacy 位置。” Check `docs/leprechaun/continuation.md` and the originals. TaskNotes uses the [existing helper](foundation/tasknotes/README.md). See [acceptance](docs/product/acceptance.md).
+
 ## Installation
 
 Open an agent session in the target repository and give it the path to the installation instructions in your Pilotfish checkout. The agent installs all bundled skills and workflows and enables them in `leprechaun.yaml` by default. You choose which packs to install and enable. [Installation instructions](INSTALL.md)

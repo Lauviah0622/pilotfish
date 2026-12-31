@@ -399,9 +399,10 @@ class Installation {
   }
 }
 
-const usage = 'Usage: node leprechaun.js {install|update|check} [options]'
+const usage = 'Usage: node leprechaun.js {init|install|update|check} [options]'
 const help = [
   usage,
+  "  init            Interactive Pilotfish setup in current directory (no flags)",
   '  --target DIR    Target repository (default: current directory)',
   '  --source DIR    Source resource directory (default: adjacent src/)',
   '  --pack ID       Install a selected Pack (repeatable)',
@@ -443,7 +444,12 @@ function main() {
 }
 
 try {
-  main()
+  if (process.argv[2] === 'init' && process.argv.length === 3) {
+    const { run } = await import('./init/index.js')
+    await run()
+  } else {
+    main()
+  }
 } catch (error) {
   console.error(error.message)
   process.exitCode = 1
