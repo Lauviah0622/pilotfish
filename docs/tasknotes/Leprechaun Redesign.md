@@ -5,13 +5,13 @@ tags:
 - task
 id: fb67a045-49d3-44c4-8dc6-b4a952776b99
 dateCreated: '2026-12-31T04:22:21.851+00:00'
-dateModified: '2026-12-31T05:00:03.449+00:00'
+dateModified: '2026-12-31T05:14:32.837+00:00'
 ---
 # Leprechaun Redesign · Goal 1
 
-**交接狀態**　Goal 1 已完成 Phase 1～3，使用者已確認首版方向。另開 Session，等使用者啟動 Goal 2。尚未開始架構或實作。
+**交接狀態**　Goal 1 已完成 Phase 1～3，使用者已確認首版方向。[Goal 2](Leprechaun%20Goal%202.md) 已完成實作與副本驗收，待使用者試用。
 
-## 新 Session 從這裡開始
+## Goal 2 啟動時的交接
 
 在 `codex/ubin-workflow-discussion` 核對工作區與提交 d3ccd33、10732eb、8776829。以下決定優先於 Phase 2、3 草案。啟動後先同步 [Features](../../apps/leprechaun/docs/product/redesign-features.md) 和[首個 Milestone](../../apps/leprechaun/docs/product/redesign-first-milestone.md) 的範圍、案例與排除項，不重做 Goal 1。
 
