@@ -55,7 +55,7 @@ apps/leprechaun/docs/
     └── M1.md
 ```
 
-每個 Milestone 用一份文件，次項各自成節。以 [M1](milestones/M1.md) 為例，開頭寫整體目標，M1-1 和 M1-2 各自列出目標、交付範圍、驗收條件與任務連結。
+每個 Milestone 用一份文件，次項各自成節。以 [M1](milestones/M1.md) 為例，開頭寫整體目標，跨 Session 交接、自主開發與跨專案搭建三個階段 各自列出目標、交付範圍、驗收條件與任務連結。
 
 Leprechaun 獨立編號。新增文件時，將它加入對應的索引。Milestone 用相對連結指向相關 Feature，方便從交付範圍查到完整設計。
 
