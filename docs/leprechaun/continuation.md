@@ -1,5 +1,9 @@
 # Pilotfish 待辦接續
 
+## 2027-01-01 優先處理 Leprechaun
+
+從[下一輪執行計畫](../tasknotes/Leprechaun%20試用後改善.md#下一輪執行計畫)接手，先核對提交版本與工作區差異，再做第 09 項乾淨重建。既有證據見[驗收報告](../../apps/leprechaun/docs/product/acceptance.md)。
+
 ## 2027-01-01 接續 comment block 查找
 
 **第一步**　從[定位案例](../tasknotes/建立相鄰%20comment%20block%20定位案例.md)接手。先用 `rg --files | rg 'fixture|findAgentActionLine'` 盤點可重用的測例，對照[現有測試](../../apps/vscode/src/test/findAgentActionLine.test.ts)和[六行範例](../journal/20270101.md#markdown-與程式碼的-comment-block-查找)。取得實作授權後，沿用 [Contract tests](../tasknotes/Contract%20tests.md) 的案例，補齊 Markdown、Python 連續 `#` 和 TypeScript 單一 `/* … */` 的逐行預期範圍。先做相鄰標記，待決案例另列。

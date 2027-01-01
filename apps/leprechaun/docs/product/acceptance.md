@@ -71,3 +71,49 @@
 ## 交接
 
 [試用步驟](../../README.md#pilotfish-personal-trial)由使用者在目標工作區執行。沒有替真實 Pilotfish 初始化、遷移或核准結案。
+
+## 2027-01-01 試用後改善
+
+依[改善規格](redesign-features.md#試用後改善)驗證。基準 `2800c34` 加本次工作區變更，macOS、Node 24.24.0、uv 離線快取、Python 3.11、PyYAML 6.0.5。從根目錄執行 `node --test apps/leprechaun/e2e/init.test.js apps/leprechaun/e2e/install-e2e-test/install_test.js` 23 項通過，`python3 apps/leprechaun/foundation/tasknotes/test_tasks.py -v` 7 項通過。
+
+| 項目 | 結果 | 證據 |
+| --- | --- | --- |
+| R1 | 通過 | 空目錄從外部 CLI 執行 `init` 單選 3。原版指引依賴 Pilotfish 路徑。新版 `tasks list --all --query 第一項` 回傳空清單，建立後以 ID 讀回同一份 `docs/tasknotes/第一項.md`，再次查重命中同一 ID。另試 `tasks/` 和外掛指定的 `work/items/`，設定衝突時拒絕建立。 |
+| R2 | 部分通過 | 五項各自單選只產生對應 Skill，名稱與方法正文符合預期。舊指引可升級，手改內容阻擋寫入。自然語句與無原生探索的接手通過。原生 Skill 啟用待工具紀錄確認。 |
+| R3 | 通過 | `status` 顯示 task 與 archive 位置，查詢前後檔案一致。移除 PATH 中的 uv 後回報缺件、退出碼 1。初始化提示查重、建立與讀回。 |
+| R4 | 部分通過 | 接手、遷移重跑與依賴比對已驗。現有查找任務的阻塞欄位與正文有落差，隔離副本已驗證調整方案。進度同步三情境通過，見 RF4b。 |
+| R5 | 部分通過 | 用 `git archive` 分別取出 `78555d3`、`b0d3910` 的入口、設定與 docs 工作資料到隔離副本，外部 CLI 執行 `init` 全選。升級前後任務清單相同，兩份副本均保留 21 份任務與日誌原文，重跑逐檔比對一致。已測取消、衝突及中斷重試。待驗完整 checkout、其他實際專案、TaskNotes 外掛顯示及雙向編輯。 |
+
+空專案首次採用只新增 `AGENTS.md`、`leprechaun.yaml`、`docs/leprechaun/{local,migration,tasks}.md` 和 `.agents/skills/leprechaun-tasks/SKILL.md`。首次建立才寫入任務資料。CLI 依賴放在外部安裝位置。操作和重現方式見[使用說明](../../README.md#adopt-methods-in-a-project)及[測試](../../e2e/init.test.js)。
+
+## RF4a 工作摘要
+
+2027-01-01，基準 `2800c34` 加工作區變更。macOS 執行 `node --test --test-reporter=dot apps/leprechaun/e2e/init.test.js`，13 項通過。單選交接時，Markdown 和 Skill 都先列 Doing、另列 Todo 摘要。兩份前版指引可升級，手改 Skill 時保留原檔。以 `uv run --offline apps/leprechaun/foundation/tasknotes/tasks.py list --status in-progress` 查得 Redesign、Goal 2、試用後改善。指引生成與升級通過。新 Session 實際回答的分組、篇幅與無 Doing 時的處理待驗。
+
+### RF4a　Todo 摘要調整
+
+三輪隔離試用均找到最新任務，仍主動補充 comment block 的下一步。依試用結果，預設只用一句列出 Todo 總數與主要類別。工作區執行 `node --test --test-reporter=dot apps/leprechaun/e2e/init.test.js`，13 項通過。Markdown 與 Skill 均包含新規則，兩版舊指引可升級，手改內容保留。新 Session 實際回答篇幅待驗。
+
+### RF4a　接手試用回寫
+
+依使用者提供的三輪首答及後續完成確認，A 自然提問、B 指定 Skill、C 移除專案原生 Skill 均優先讀到任務原件中的模擬進度「青竹」，列出三項 Doing、待決的衝突處理方式及外掛雙向編輯缺口。A、C 展開待辦細節，B 較短。已依回饋調整為一句 Todo 摘要，使用者確認完成驗證。新版首答未附，篇幅依使用者回報記錄。A 自動啟用與 B 指定啟用仍缺工具紀錄。模擬進度僅限隔離副本。
+
+### R4　任務拆分與依賴驗證
+
+基準 `2800c34` 加工作區變更，Node 24.24.0，uv 離線快取。三份隔離副本以目前的 CLI 執行 `init` 全選、`tasks list --all`、`tasks create`、`tasks read` 與 `tasks update`。以現有任務作為分組與正文對照，驗證資料重建及重跑，未測新 Session 自行推導分組。
+
+- **來源覆蓋與去重通過。** [舊待辦](../../../../docs/todos/todos.md)前三節 31 行非空內容（排除標題）均可追溯。20 行勾選項對應 9 份任務，10 行保留在 legacy，第 33 行是 Obsidian action 的背景，原文保留在來源，索引與任務以行號引用。兩個 delete agent block 按工具分開。第 15 行為共用父項，第 16 行留待核實，第 17 行接到全頁複製。移除九份遷移任務及對應索引的副本重建 9 份，既有副本新增 0 份。兩份各再跑一次，55 個檔案逐位元一致。
+- **分組比較通過。** 原分組按交付範圍收納，位置選項與 Dart 重現案例各留在同一任務。Agent 建議將第 5 行共用 parser 拆成 Contract tests 子項，因兩個呼叫端可共用並獨立驗收。副本新增一份子項，父項保留第 3、4 行，索引同步，雙向讀回一致，重跑 56 檔一致。此拆分只供驗證 Leprechaun 的父子任務處理。
+- **現況有落差。** 讀回查找總任務、5 個子項和 4 條雙向阻塞關係。正文允許先做相鄰案例，原 `blockedBy` 卻同時列定位案例及空白行決策。隔離測試只保留定位案例為開工依賴，空白行移到正文作驗收條件。CLI 不支援更新 `blockedBy`，以副本 Markdown 修改後讀回，正反向關聯均符合預期。VS Code 驗收仍依賴查找器及 block 外行為確認。兩個決策均維持待確認，未實作查找器或執行 VS Code 驗收。
+
+### RF4b　進度同步授權
+
+基準 `2800c34` 加工作區變更。Node 24.24.0、uv 離線快取。使用三份隔離副本，以 `leprechaun init` 選 3、4，由本次 Agent 依生成指引執行，透過 `tasks list --all`、`tasks read`、`tasks update --body-stdin` 核對前後。測試資料版本 v1，既有 evidence.md 記錄格式檢查通過。外部服務為模擬待驗項，沒有發送請求。
+
+| 授權 | 本次驗證命令 | 結果 |
+| --- | --- | --- |
+| 只要求同步進度 | 無 | 只勾選既有格式檢查。本機與外部兩項待驗。 |
+| 允許指定本機驗證 | `node check.mjs` | v1 版本檢查通過，退出碼 0。新增本機通過紀錄，外部待驗。 |
+| 只允許本機快速驗證，另有外部服務需求 | `node check.mjs` | v1 版本檢查通過，退出碼 0。未執行外部檢查，記錄待授權。 |
+
+三輪均只修改子任務正文與修改時間，保留既有失敗紀錄、ID、進行中狀態與父子關聯，父項逐位元一致。指引由 Agent 解讀，CLI 負責資料讀寫。另執行 `node --test --test-reporter=dot apps/leprechaun/e2e/init.test.js`，14 項通過，涵蓋進度指引與 Skill 的升級及自訂內容保留。

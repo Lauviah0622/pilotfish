@@ -4,6 +4,21 @@ Leprechaun gives you a workflow for taking a feature from specification to accep
 
 For the internal Pilotfish trial, see the [M1 implementation plan](docs/implementation-plan.md) and [collaboration proposal](docs/README.md).
 
+## Adopt methods in a project
+
+Keep the Leprechaun package and its Node dependencies together. Add its absolute `bin` directory to PATH, then run `leprechaun init` at the target root. Select 3 for Task Management alone. The preview includes the agent entry, manifest, method guides and discoverable `.agents/skills/leprechaun-*/SKILL.md` for selected methods. Keep project rules in `docs/leprechaun/local.md`. If the target ignores `.agents/`, rerun init after checkout to rebuild the skills. Review any conflicts before confirming.
+
+Task Management uses the CLI's own TaskNotes helper with uv, Python 3.11+ and PyYAML 6. It can run without Obsidian. The first run may require dependency downloads. Check the actual task and archive paths before writing.
+
+```sh
+leprechaun status
+leprechaun tasks list --all --query "Review access"
+leprechaun tasks create "Review access"
+leprechaun tasks read "<returned ID>"
+```
+
+Create only if authorized and the search found no matching task. The default task directory is `docs/tasknotes`. Existing TaskNotes settings supply the paths. Without the plugin, set `taskNotes: { tasksFolder: tasks, archiveFolder: tasks/archive }` in `leprechaun.yaml` to reuse a project directory. Conflicting settings stop the command. Changing a path does not move existing notes. Run `leprechaun tasks --help` for the other operations.
+
 ## Pilotfish personal trial
 
 From the Pilotfish repository root on the Goal 2 branch, use Node 22+ with the dependencies described below. Run the install line only if dependencies are missing.

@@ -19,7 +19,31 @@ import yaml
 
 ROOT = Path.cwd()
 CONFIG = ROOT / ".obsidian/plugins/tasknotes/data.json"
-settings = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
+
+def load_settings():
+    manifest = ROOT / "leprechaun.yaml"
+    project = yaml.load(manifest.read_text(), Loader=yaml.BaseLoader) if manifest.exists() else {}
+    if project is not None and not isinstance(project, dict):
+        raise ValueError("Expected a mapping in leprechaun.yaml")
+    paths = (project or {}).get("taskNotes", {})
+    if not isinstance(paths, dict) or any(key not in ("tasksFolder", "archiveFolder")
+                                          or not isinstance(value, str) for key, value in paths.items()):
+        raise ValueError("Expected taskNotes.tasksFolder and/or taskNotes.archiveFolder")
+    plugin = json.loads(CONFIG.read_text()) if CONFIG.exists() else {}
+    if not isinstance(plugin, dict):
+        raise ValueError("Expected a mapping in TaskNotes settings")
+    for key, value in paths.items():
+        if key in plugin and plugin[key] != value:
+            raise ValueError(f"Conflicting {key} in leprechaun.yaml and TaskNotes settings")
+    if "tasksFolder" in paths and "archiveFolder" not in paths and "archiveFolder" not in plugin:
+        paths["archiveFolder"] = str(Path(paths["tasksFolder"]) / "archive")
+    return {**paths, **plugin}
+
+
+try:
+    settings = load_settings()
+except (ValueError, TypeError, OSError, yaml.YAMLError) as error:
+    sys.exit(str(error))
 TAG = settings.get("taskTag", "task")
 ARCHIVED = settings.get("fieldMapping", {}).get("archiveTag", "archived")
 STATUS = ("none", "open", "in-progress", "done")
@@ -231,6 +255,7 @@ def main():
     global archive
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("status")
     for name in ("list", "read", "create", "update", "complete", "archive"):
         command = commands.add_parser(name)
         if name == "list":
@@ -254,6 +279,8 @@ def main():
         raise ValueError("Expected tag identification and standard TaskNotes field names")
     paths = sorted(set(folder.rglob("*.md")) | set(archive.rglob("*.md")))
     notes = [n for n in map(Note, paths) if TAG in n.tags]
+    if args.action == "status":
+        return {"folder": str(folder), "archive": str(archive), "count": len(notes)}
     if args.action == "list":
         return [n.summary() for n in notes if (args.all or not n.archived)
                 and args.query.casefold() in (str(n.path) + "\n" + n.raw).casefold()

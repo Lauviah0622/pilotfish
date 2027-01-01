@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import * as fs from 'node:fs'
 import path from 'node:path'
@@ -399,10 +400,12 @@ class Installation {
   }
 }
 
-const usage = 'Usage: node leprechaun.js {init|install|update|check} [options]'
+const usage = 'Usage: node leprechaun.js {init|status|tasks|install|update|check} [options]'
 const help = [
   usage,
-  "  init            Interactive Pilotfish setup in current directory (no flags)",
+  "  init            Interactive setup in current directory (no flags)",
+  '  status          Show adopted methods, paths and TaskNotes availability',
+  '  tasks           Run TaskNotes operations (tasks --help)',
   '  --target DIR    Target repository (default: current directory)',
   '  --source DIR    Source resource directory (default: adjacent src/)',
   '  --pack ID       Install a selected Pack (repeatable)',
@@ -443,8 +446,49 @@ function main() {
   console.log('Leprechaun ' + command + ' complete.')
 }
 
+function runTasks(args, inspect) {
+  const script = path.join(import.meta.dirname, 'foundation/tasknotes/tasks.py')
+  if (!isFile(script)) throw new Error('缺少 TaskNotes 工具，請重新安裝完整的 Leprechaun CLI。')
+  const result = spawnSync('uv', ['run', script, ...args], {
+    stdio: inspect ? ['ignore', 'pipe', 'inherit'] : 'inherit',
+    encoding: 'utf8',
+  })
+  if (result.error?.code === 'ENOENT') throw new Error('找不到 uv，請安裝 uv 並加入 PATH。')
+  if (result.error) throw result.error
+  if (result.status !== 0) {
+    throw new Error('TaskNotes 執行失敗。請依上方訊息檢查任務設定、Python 3.11+ 和 PyYAML 6。')
+  }
+  return result.stdout
+}
+
+async function adoptionCommand(command, args) {
+  const { adoptedMethods } = await import('./init/plan.js')
+  const ids = adoptedMethods()
+  if (command === 'tasks') {
+    if (!ids.includes('tasks')) throw new Error('請先在專案根目錄執行 leprechaun init 並選用 Task Management。')
+    runTasks(args, false)
+    return
+  }
+  if (args.length) throw new Error('Usage: leprechaun status')
+  console.log('已選方法 ' + (ids.join(', ') || '無，請執行 leprechaun init'))
+  for (const id of ids) {
+    const paths = ['docs/leprechaun/' + id + '.md', '.agents/skills/leprechaun-' + id + '/SKILL.md']
+    for (const file of paths) {
+      if (isFile(file)) console.log('  ' + file)
+      else console.log('缺少 ' + file + '，請重跑 leprechaun init 檢查預覽。')
+    }
+  }
+  if (ids.includes('tasks')) {
+    const { folder, archive, count } = JSON.parse(runTasks(['status'], true))
+    console.log('TaskNotes 可用，任務 ' + folder + '，封存 ' + archive + '，共 ' + count + ' 筆。')
+    console.log('查詢 leprechaun tasks list --all')
+  }
+}
+
 try {
-  if (process.argv[2] === 'init' && process.argv.length === 3) {
+  if (['tasks', 'status'].includes(process.argv[2])) {
+    await adoptionCommand(process.argv[2], process.argv.slice(3))
+  } else if (process.argv[2] === 'init' && process.argv.length === 3) {
     const { run } = await import('./init/index.js')
     await run()
   } else {

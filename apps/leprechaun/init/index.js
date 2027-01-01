@@ -47,6 +47,10 @@ export async function run() {
       if (blocked || answer !== 'y') break
       const done = apply(files)
       console.log('已寫入 ' + (done.join(', ') || '無變更') + '。未完成項目 無。')
+      console.log('執行 leprechaun status 查看方法與工具。')
+      if (files.some(item => item.file === 'docs/leprechaun/tasks.md')) {
+        console.log('先用 leprechaun tasks list --all 查重。經授權後用 leprechaun tasks create "任務標題" 建立，並用 leprechaun tasks read "回傳的 ID" 讀回。')
+      }
       console.log('另開 AI Session，替換範圍後送出「請從 AGENTS.md 開始，依 docs/leprechaun/migration.md 自主遷移 <來源路徑和章節>，回報接續索引和 legacy 位置。」')
       return
     }

@@ -3,13 +3,13 @@ import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { parseDocument, isMap } from 'yaml'
-import { entry, methods, migration } from './methods.js'
+import { previousProgressGuide, entry, legacyTasksGuide, groupedHandoffGuide, previousHandoffGuide, methods, migration } from './methods.js'
 
 const directory = 'docs/leprechaun'
 const manifest = 'leprechaun.yaml'
-const local = `# Pilotfish 本地規則
+const local = `# 專案本地規則
 
-在這裡補充本地限制，重跑 init 會保留。遵守根目錄與 docs/AGENTS.md，參照 docs/README.md。
+在這裡補充本地限制，重跑 init 會保留。遵守專案既有規則，先確認文件位置與寫入權限。
 `
 
 function snapshot(file) {
@@ -66,6 +66,11 @@ function config(text, selected) {
   return { ids, after }
 }
 
+export function adoptedMethods() {
+  const text = snapshot(manifest).text ?? ''
+  return config(text, []).ids
+}
+
 export function plan(selected) {
   const files = []
   function add(file, propose, fallback) {
@@ -80,8 +85,8 @@ export function plan(selected) {
     }
     return item
   }
-  const managed = (name, content) => add(directory + '/' + name + '.md', text => {
-    if (text !== undefined && text !== content) throw new Error('受管內容已變更')
+  const managed = (file, content, previous = []) => add(file, text => {
+    if (text !== undefined && text !== content && !previous.includes(text)) throw new Error('受管內容已變更')
     return content
   }, content)
 
@@ -93,9 +98,24 @@ export function plan(selected) {
   }, 'adoption: [' + selected.join(', ') + ']')
   files.pop()
   add(directory + '/local.md', text => text ?? local)
-  managed('migration', migration)
-  for (const { id, name, guide } of methods) {
-    if (ids.includes(id)) managed(id, '# ' + name + '\n\n' + guide + '\n')
+  const oldMigration = migration.replace(
+    '同一交付範圍可分組，能獨立交付、有不同依賴或需分別驗收時拆成子項。區分阻擋開工與只影響驗收的條件。',
+    '可按同一交付範圍分組，子項保留明細。')
+  managed(directory + '/migration.md', migration, [oldMigration])
+  for (const { id, name, guide, summary } of methods) {
+    if (!ids.includes(id)) continue
+    const content = '# ' + name + '\n\n' + guide + '\n'
+    const previous = {
+      tasks: [legacyTasksGuide],
+      progress: [previousProgressGuide],
+      handoff: [groupedHandoffGuide, previousHandoffGuide, previousHandoffGuide.replace('以任務的最新狀態為準，索引只保留入口與下一步。', '')],
+    }[id] ?? []
+    const older = previous.map(body => '# ' + name + '\n\n' + body + '\n')
+    managed(directory + '/' + id + '.md', content, older)
+    const skill = 'leprechaun-' + id
+    const header = '---\nname: ' + skill + '\ndescription: ' + summary + '\n---\n'
+    const prefix = header + '\n先讀專案規則與 docs/leprechaun/local.md，確認 leprechaun.yaml 的 adoption 包含 ' + id + '。依專案限制與使用者授權執行。\n\n'
+    managed('.agents/skills/' + skill + '/SKILL.md', prefix + content, older.map(body => prefix + body))
   }
   files.push(settings)
   add('AGENTS.md', (text = '') => {

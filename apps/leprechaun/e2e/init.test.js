@@ -3,9 +3,9 @@ import assert from 'node:assert/strict'
 import * as fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import { parse } from 'yaml'
-import { methods } from '../init/methods.js'
+import { previousProgressGuide, legacyTasksGuide, groupedHandoffGuide, previousHandoffGuide, methods } from '../init/methods.js'
 import { apply, plan } from '../init/plan.js'
 
 const root = path.resolve(import.meta.dirname, '../../..')
@@ -54,6 +54,11 @@ for (const [index, method] of methods.entries()) {
     assert.deepEqual(fs.readdirSync('docs/leprechaun').sort(), [method.id + '.md', 'local.md', 'migration.md'].sort())
     assert.ok(read('docs/leprechaun/' + method.id + '.md').includes(method.guide))
     assert.match(read('AGENTS.md'), /adoption/)
+    const skill = 'leprechaun-' + method.id
+    assert.deepEqual(fs.readdirSync('.agents/skills'), [skill])
+    const native = read('.agents/skills/' + skill + '/SKILL.md')
+    assert.equal(parse(native.split('---')[1]).name, skill)
+    assert.ok(native.includes(method.guide))
   })
 }
 
@@ -117,4 +122,92 @@ test('AC-04 preserve a customized entry and reject invalid YAML', () => {
   assert.match(output, /衝突 AGENTS.md/)
   assert.match(output, /衝突 leprechaun.yaml/)
   assert.deepEqual(files(), before)
+})
+
+test('Task Management works outside Pilotfish and honors existing TaskNotes settings', () => {
+  const project = fs.mkdtempSync(path.join(process.cwd(), 'empty-'))
+  process.chdir(project)
+  const call = (...args) => execFileSync(cli, args, { encoding: 'utf8' })
+  const tasks = (...args) => JSON.parse(call('tasks', ...args))
+  assert.match(run('3\ny\n'), /leprechaun tasks list --all/)
+  assert.doesNotMatch(read('docs/leprechaun/tasks.md'), /apps\/leprechaun/)
+  const installed = files()
+  assert.match(call('status'), /TaskNotes 可用，任務 docs\/tasknotes/)
+  assert.deepEqual(tasks('list', '--all', '--query', '第一項'), [])
+  assert.deepEqual(files(), installed)
+  const task = tasks('create', '第一項')
+  assert.equal(task.path, 'docs/tasknotes/第一項.md')
+  assert.equal(tasks('read', task.id).path, task.path)
+  assert.equal(tasks('list', '--all', '--query', '第一項')[0].id, task.id)
+  const current = files()
+  run('3\ny\n')
+  assert.deepEqual(files(), current)
+
+  fs.appendFileSync('leprechaun.yaml', 'taskNotes:\n  tasksFolder: tasks\n')
+  assert.match(call('status'), /任務 tasks，封存 tasks\/archive/)
+  assert.equal(tasks('create', '既有目錄').path, 'tasks/既有目錄.md')
+  const config = '.obsidian/plugins/tasknotes'
+  fs.mkdirSync(config, { recursive: true })
+  fs.writeFileSync(config + '/data.json', JSON.stringify({ tasksFolder: 'work/items', archiveFolder: 'work/archive' }))
+  const conflict = spawnSync(cli, ['tasks', 'create', '衝突'], { encoding: 'utf8' })
+  assert.equal(conflict.status, 1)
+  assert.match(conflict.stderr, /Conflicting tasksFolder/)
+  assert.equal(fs.existsSync('work/items'), false)
+  fs.writeFileSync('leprechaun.yaml', installed['leprechaun.yaml'])
+  assert.match(call('status'), /work\/items/)
+  assert.equal(tasks('create', '第二項').path, 'work/items/第二項.md')
+  assert.equal(read(task.path), current[task.path])
+})
+
+test('Only unmodified legacy instructions upgrade and missing uv is reported', () => {
+  run('3\ny\n')
+  const guide = 'docs/leprechaun/tasks.md'
+  const prior = '# Task Management (TaskNotes)\n\n' + legacyTasksGuide + '\n'
+  fs.writeFileSync(guide, prior)
+  assert.match(run('3\ny\n'), /變更 docs\/leprechaun\/tasks.md/)
+  assert.match(read(guide), /leprechaun tasks list/)
+  fs.writeFileSync(guide, prior + '自訂內容')
+  const before = files()
+  assert.match(run('3\ny\n'), /衝突 docs\/leprechaun\/tasks.md/)
+  assert.deepEqual(files(), before)
+  const missing = spawnSync(process.execPath, [path.resolve(path.dirname(cli), '../leprechaun.js'), 'status'], {
+    env: { ...process.env, PATH: process.cwd() }, encoding: 'utf8',
+  })
+  assert.equal(missing.status, 1)
+  assert.match(missing.stderr, /找不到 uv/)
+  assert.doesNotMatch(missing.stdout, /TaskNotes 可用/)
+})
+
+test('RF4a upgrades both handoff entries and preserves custom guidance', () => {
+  run('5\ny\n')
+  const entries = ['docs/leprechaun/handoff.md', '.agents/skills/leprechaun-handoff/SKILL.md']
+  const { guide } = methods.find(method => method.id === 'handoff')
+  for (const file of entries) {
+    assert.match(read(file), /先列 Doing.*Todo.*最多一句，只列總數和主要類別/)
+  }
+  for (const older of [previousHandoffGuide, groupedHandoffGuide]) {
+    for (const file of entries) fs.writeFileSync(file, read(file).replace(guide, older))
+    run('5\ny\n')
+    for (const file of entries) assert.ok(read(file).includes(guide))
+  }
+  fs.appendFileSync(entries[1], 'Custom guidance')
+  const custom = files()
+  run('5\ny\n')
+  assert.deepEqual(files(), custom)
+})
+
+test('RF4b upgrades progress guidance and preserves local edits', () => {
+  run('4\ny\n')
+  const entries = ['docs/leprechaun/progress.md', '.agents/skills/leprechaun-progress/SKILL.md']
+  const { guide } = methods.find(method => method.id === 'progress')
+  for (const file of entries) {
+    assert.match(read(file), /預設只讀既有證據.*本次獲准.*外部服務時另核對授權/)
+    fs.writeFileSync(file, read(file).replace(guide, previousProgressGuide))
+  }
+  run('4\ny\n')
+  for (const file of entries) assert.ok(read(file).includes(guide))
+  fs.appendFileSync(entries[0], 'Custom guidance')
+  const custom = files()
+  run('4\ny\n')
+  assert.deepEqual(files(), custom)
 })
