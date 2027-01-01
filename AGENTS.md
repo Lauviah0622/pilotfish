@@ -7,3 +7,8 @@ Use the manifest's `skills` list to discover task-relevant skills, including sta
 ## Pilotfish collaboration trial
 
 For Leprechaun, start with the [project handbook](docs/README.md) and [tracked procedures](apps/leprechaun/foundation/README.md). Use the source workflows under apps/leprechaun/src when the installed copy is absent. Follow the trial's evidence location for trial tasks. Check the task and relevant decisions before editing.
+<!-- leprechaun:adoption -->
+## Leprechaun 工作方法
+
+先讀 docs/leprechaun/local.md 和 leprechaun.yaml 的 adoption 清單，逐項讀 docs/leprechaun/<id>.md。保留既有專案規則，衝突時依專案限制並指出差異。接手時查 docs/leprechaun/continuation.md（若有）。只在要求遷移時依 docs/leprechaun/migration.md 執行。
+<!-- /leprechaun:adoption -->

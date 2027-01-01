@@ -13,3 +13,4 @@ workflows:
   - feature-development
   - architecture-discussion
   - repository-understanding
+adoption: [collaboration, journal, tasks, progress, handoff]
