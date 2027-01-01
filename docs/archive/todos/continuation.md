@@ -2,13 +2,13 @@
 
 ## 2027-01-01 接續 comment block 查找
 
-**第一步**　從[定位案例](../tasknotes/建立相鄰%20comment%20block%20定位案例.md)接手。先用 `rg --files | rg 'fixture|findAgentActionLine'` 盤點可重用的測例，對照[現有測試](../../apps/vscode/src/test/findAgentActionLine.test.ts)和[六行範例](../journal/20270101.md#markdown-與程式碼的-comment-block-查找)。取得實作授權後，沿用 [Contract tests](../tasknotes/Contract%20tests.md) 的案例，補齊 Markdown、Python 連續 `#` 和 TypeScript 單一 `/* … */` 的逐行預期範圍。先做相鄰標記，待決案例另列。
+**第一步**　從[定位案例](../tasknotes/建立相鄰%20comment%20block%20定位案例.md)接手。先用 `rg --files | rg 'fixture|findAgentActionLine'` 盤點可重用的測例，對照[現有測試](../../../apps/vscode/src/test/findAgentActionLine.test.ts)和[六行範例](../journal/20270101.md#markdown-與程式碼的-comment-block-查找)。取得實作授權後，沿用 [Contract tests](../tasknotes/Contract%20tests.md) 的案例，補齊 Markdown、Python 連續 `#` 和 TypeScript 單一 `/* … */` 的逐行預期範圍。先做相鄰標記，待決案例另列。
 
 分支 `codex/ubin-workflow-discussion`，試用基準 `f79d927`。接手時請使用包含本索引、Journal 和 TaskNotes 的版本。[總任務](../tasknotes/Markdown%20與程式碼的%20comment%20block%20查找.md)與定位案例進行中，其餘四項待開始，全部未指派。
 
-**已確認**　相鄰 callout 中，游標在第 4 行應命中第 3～4 行的 `For User`，指令複製 `note.md:4`。共用查找器的設計仍是提案。對照 [Markdown 協定](../../apps/obsidian-skills/skills/obsidian-pilotfish-skills/markdown-comment-protocol/SKILL.md)與[程式碼協定](../../apps/editor-skills/skills/editor-commands-protocol/SKILL.md)決定各格式的邊界。
+**已確認**　相鄰 callout 中，游標在第 4 行應命中第 3～4 行的 `For User`，指令複製 `note.md:4`。共用查找器的設計仍是提案。對照 [Markdown 協定](../../../apps/obsidian-skills/skills/obsidian-pilotfish-skills/markdown-comment-protocol/SKILL.md)與[程式碼協定](../../../apps/editor-skills/skills/editor-commands-protocol/SKILL.md)決定各格式的邊界。
 
-**已驗證**　以 `tsc` 編譯[現有查找器](../../apps/vscode/src/utils/locators/findAgentActionLine.ts)，在 Node 逐行測試行尾游標。第 4 行的回傳值換算成從 1 起算的行號後，Markdown 無結果、Python 第 1 行、TypeScript 第 5 行。完整結果在定位案例。Markdown 會由[複製指令](../../apps/vscode/src/subscriptions/makeAgentCommand.ts)回退到游標行。工作區缺少 `apps/vscode/node_modules`，完整單元測試與實際剪貼簿驗收待執行。
+**已驗證**　以 `tsc` 編譯[現有查找器](../../../apps/vscode/src/utils/locators/findAgentActionLine.ts)，在 Node 逐行測試行尾游標。第 4 行的回傳值換算成從 1 起算的行號後，Markdown 無結果、Python 第 1 行、TypeScript 第 5 行。完整結果在定位案例。Markdown 會由[複製指令](../../../apps/vscode/src/subscriptions/makeAgentCommand.ts)回退到游標行。工作區缺少 `apps/vscode/node_modules`，完整單元測試與實際剪貼簿驗收待執行。
 
 **待決與依賴**　請使用者確認[空白行邊界](../tasknotes/確認%20comment%20block%20空白行邊界.md)和[游標在 block 外的行為](../tasknotes/確認游標在%20block%20外的指令行為.md)。[共用查找器](../tasknotes/實作共用%20comment%20block%20查找.md)可先處理相鄰案例，驗收需補上空白行規則。查找器完成且 block 外行為確認後，再[驗收 VS Code 複製結果](../tasknotes/驗收%20VS%20Code%20回覆行號複製.md)。
 

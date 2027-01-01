@@ -8,4 +8,4 @@ it could be use standalone. but recommend to use with pilotfish-plugin for bette
 
 ## project structure
 
-refer to: docs/skill-app-structure.md
+refer to: [skill-app-structure.md](../../docs/archive/skill-app-structure.md)

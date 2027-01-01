@@ -12,7 +12,7 @@ Pilotfish 的出發點是：**建立在 LLM 之上的工具，也需要以協作
 
 因此，Pilotfish 把程式碼與筆記當作共同工作空間。你在相關位置寫下意圖，將檔案與行號交給 agent；agent 依協定處理並回寫結果，讓要求、修改與討論保留在原本的脈絡裡。人負責方向與判斷，工具協助連接每一輪工作。
 
-完整論述見 [LLM 的協作抽象](docs/why-we-need-new-abstraction-view-in-llm.md)。
+完整論述見 [LLM 的協作抽象](docs/archive/why-we-need-new-abstraction-view-in-llm.md)。
 
 ## Core Concepts
 
@@ -76,7 +76,7 @@ Pilotfish 希望建立一個由人主導、能累積共同理解的 AI 工作環
 
 Scarab 已提供定時輪詢與本機 `POST /poll` 手動觸發，兩者共用同一個佇列。專案驗證紀錄包含真實 Codex 調查，GitHub 留言、標籤更新與多筆合格 Issue 的完整處理流程仍待在測試 repo 驗證。 [Scarab 驗證紀錄](apps/scarab/acceptance.md#實作驗證紀錄)
 
-下表保留 2026-11-25 對照 roadmap 的編輯器與 skills 工具實作盤點。當時未重新驗證編輯器操作、agent E2E 或乾淨環境安裝。 [Roadmap](docs/roadmap.md)
+下表保留 2026-11-25 對照 roadmap 的編輯器與 skills 工具實作盤點。當時未重新驗證編輯器操作、agent E2E 或乾淨環境安裝。 [Roadmap](docs/archive/roadmap.md)
 
 | 範圍 | 目前狀態 |
 | --- | --- |

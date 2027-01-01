@@ -5,4 +5,4 @@ This skill would be use in the text-base editor
 
 ## project structure
 
-refer to: docs/skill-app-structure.md
+refer to: [skill-app-structure.md](../../docs/archive/skill-app-structure.md)

@@ -18,4 +18,4 @@ dateModified: '2027-01-01T07:54:33.632+00:00'
 
 ## 2027-01-01 進度（f79d927）
 
-已確認相鄰回覆的游標行為，完成三種格式的現況比對，詳見 [[docs/tasknotes/建立相鄰 comment block 定位案例]]。兩項邊界決策待確認。共用查找器與指令整合待實作。工作區缺少 apps/vscode/node_modules，完整單元測試與 VS Code 剪貼簿驗收待執行。
+已確認相鄰回覆的游標行為，完成三種格式的現況比對，詳見 [[docs/archive/tasknotes/建立相鄰 comment block 定位案例]]。兩項邊界決策待確認。共用查找器與指令整合待實作。工作區缺少 apps/vscode/node_modules，完整單元測試與 VS Code 剪貼簿驗收待執行。

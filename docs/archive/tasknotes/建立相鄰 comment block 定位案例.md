@@ -1,6 +1,6 @@
 ---
 projects:
-- '[[docs/tasknotes/Markdown 與程式碼的 comment block 查找]]'
+- '[[docs/archive/tasknotes/Markdown 與程式碼的 comment block 查找]]'
 status: in-progress
 priority: normal
 tags:
@@ -13,7 +13,7 @@ dateModified: '2027-01-01T07:54:33.860+00:00'
 
 [討論紀錄](../journal/20270101.md#markdown-與程式碼的-comment-block-查找)
 
-沿用 [[docs/tasknotes/Contract tests]] 的 fixtures，先查既有測例，補足缺口。使用 Journal 的六行 Markdown 範例，另以 Python 的連續 # 和 TypeScript 的單一 /* … */ 各建立一組 action、reply、action。
+沿用 [[docs/archive/tasknotes/Contract tests]] 的 fixtures，先查既有測例，補足缺口。使用 Journal 的六行 Markdown 範例，另以 Python 的連續 # 和 TypeScript 的單一 /* … */ 各建立一組 action、reply、action。
 
 - [ ] 每組逐行列出預期的 block 類型、起訖位置與游標行。Markdown 第 1～2、3～4、5～6 行各自成組，第 4 行命中 For User。
 - [ ] 以現有查找器執行可比較的案例，記錄實際結果與差異。待決案例單列，等確認後再寫入預期值。

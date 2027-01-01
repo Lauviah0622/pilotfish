@@ -1,6 +1,6 @@
 ---
 projects:
-- '[[docs/tasknotes/Markdown 與程式碼的 comment block 查找]]'
+- '[[docs/archive/tasknotes/Markdown 與程式碼的 comment block 查找]]'
 status: open
 priority: normal
 tags:

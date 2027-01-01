@@ -10,10 +10,10 @@
 
 目前已有可共用的基礎：
 
-- [base.ts](../../apps/vscode/src/utils/base.ts) 定義普通的 `Position` 與 `LineTextSource`，沒有依賴 VS Code API。
-- [findAgentActionLine.ts](../../apps/vscode/src/utils/locators/findAgentActionLine.ts) 只接收文字來源、游標位置與 comment syntax。
-- [searcher](../../apps/vscode/src/utils/searcher/index.ts) 將逐行搜尋與內容辨識分開。
-- [putTextIntoBlock.ts](../../apps/vscode/src/utils/putTextIntoBlock.ts) 負責文字序列化與縮排保留。
+- [base.ts](../../../apps/vscode/src/utils/base.ts) 定義普通的 `Position` 與 `LineTextSource`，沒有依賴 VS Code API。
+- [findAgentActionLine.ts](../../../apps/vscode/src/utils/locators/findAgentActionLine.ts) 只接收文字來源、游標位置與 comment syntax。
+- [searcher](../../../apps/vscode/src/utils/searcher/index.ts) 將逐行搜尋與內容辨識分開。
+- [putTextIntoBlock.ts](../../../apps/vscode/src/utils/putTextIntoBlock.ts) 負責文字序列化與縮排保留。
 
 這些純函式適合先搬出來，沿用現有測試，再補 Markdown 的定位與共用 command 組裝。
 
