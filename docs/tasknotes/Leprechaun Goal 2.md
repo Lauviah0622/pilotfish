@@ -7,7 +7,7 @@ tags:
 - task
 id: dfb3efb6-525f-40fc-aadf-a8b96c25b7b7
 dateCreated: '2026-12-31T05:06:42.009+00:00'
-dateModified: '2026-12-31T05:14:32.775+00:00'
+dateModified: '2027-01-01T08:05:08.422+00:00'
 ---
 # Leprechaun Goal 2
 
@@ -22,4 +22,4 @@ dateModified: '2026-12-31T05:14:32.775+00:00'
 
 [Phase 6](../../apps/leprechaun/docs/reports/redesign-phase-6.md) · [逐項驗收](../../apps/leprechaun/docs/product/acceptance.md) · [試用步驟](../../apps/leprechaun/README.md#pilotfish-personal-trial)
 
-**等待使用者試用**　codex/ubin-workflow-discussion 的實作 13f8c2e 已通過副本驗收。在此 worktree 根目錄執行 `PATH="$PWD/apps/leprechaun/bin:$PATH" leprechaun init`。確認後另開 Session，指定要遷移的來源範圍。人工試用與是否結案由使用者決定。
+**2027-01-01 已試用，待確認結案**　使用者已完成 Pilotfish 核心流程試用。見[試用回顧與下一輪建議](../journal/20270101.md#goal-2-試用回顧)。TaskNotes 外掛尚未能下載，畫面顯示與編輯後讀回待驗。保留分支上的工作資料與初始化快照。

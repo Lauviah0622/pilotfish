@@ -5,11 +5,11 @@ tags:
 - task
 id: fb67a045-49d3-44c4-8dc6-b4a952776b99
 dateCreated: '2026-12-31T04:22:21.851+00:00'
-dateModified: '2026-12-31T05:14:32.837+00:00'
+dateModified: '2027-01-01T08:05:08.493+00:00'
 ---
 # Leprechaun Redesign · Goal 1
 
-**交接狀態**　Goal 1 已完成 Phase 1～3，使用者已確認首版方向。[Goal 2](Leprechaun%20Goal%202.md) 已完成實作與副本驗收，待使用者試用。
+**交接狀態**　Goal 1 已完成 Phase 1～3，使用者已確認首版方向。[Goal 2](Leprechaun%20Goal%202.md) 已完成核心流程試用，TaskNotes 外掛待驗，尚未結案。
 
 ## Goal 2 啟動時的交接
 
