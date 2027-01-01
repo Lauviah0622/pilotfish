@@ -1,9 +1,5 @@
 # Pilotfish 待辦接續
 
-## 2027-01-01 優先處理 Leprechaun
-
-從[試用後改善的最新進度](../tasknotes/Leprechaun%20試用後改善.md#最新進度)接手。接手試用已通過，外掛試用暫緩，見[驗收報告](../../apps/leprechaun/docs/product/acceptance.md)。
-
 ## 2027-01-01 接續 comment block 查找
 
 **第一步**　從[定位案例](../tasknotes/建立相鄰%20comment%20block%20定位案例.md)接手。先用 `rg --files | rg 'fixture|findAgentActionLine'` 盤點可重用的測例，對照[現有測試](../../apps/vscode/src/test/findAgentActionLine.test.ts)和[六行範例](../journal/20270101.md#markdown-與程式碼的-comment-block-查找)。取得實作授權後，沿用 [Contract tests](../tasknotes/Contract%20tests.md) 的案例，補齊 Markdown、Python 連續 `#` 和 TypeScript 單一 `/* … */` 的逐行預期範圍。先做相鄰標記，待決案例另列。
@@ -20,15 +16,15 @@
 
 **原第一步**　[Contract tests](../tasknotes/Contract%20tests.md) 的負責人未指派。先查核 Markdown 與 source comment protocols 的固定 fixtures 是否已存在，再列缺口。
 
-來源為 [docs/todos/todos.md](../todos/todos.md)。下列行號對應 `pilotfish-ubin-workflow-discussion` 的 `codex/ubin-workflow-discussion` 分支，基準 `f79d927`。遷移建立的 9 份任務皆未指派。僅核對遷移內容，實作、依賴及測試結果未核實。原標記保留，未換算優先級。
+來源為 [docs/todos/todos.md](todos.md)。下列行號對應 `pilotfish-ubin-workflow-discussion` 的 `codex/ubin-workflow-discussion` 分支，基準 `f79d927`。遷移建立的 9 份任務皆未指派。僅核對遷移內容，實作、依賴及測試結果未核實。原標記保留，未換算優先級。
 
-## [Contract tests](../todos/todos.md#contract-tests)
+## [Contract tests](todos.md#contract-tests)
 
 | 原行 | 原項 | TaskNotes | 下一步 |
 | --- | --- | --- | --- |
 | 3、4、5 | - [ ] 建立固定 fixtures，涵蓋 Markdown 與 source comment protocols。 → - [ ] 測試 formatter、block locator 與 router。 → - [ ] 實作獨立的 `validate-protocol` parser，供 contract tests 與 agent e2e assertions 共用。 | [Contract tests](../tasknotes/Contract%20tests.md) | 先查核是否已有涵蓋兩種協定的固定 fixtures，列出缺口。 |
 
-## [pilotfish-vscode](../todos/todos.md#pilotfish-vscode)
+## [pilotfish-vscode](todos.md#pilotfish-vscode)
 
 | 原行 | 原項 | TaskNotes | 下一步 |
 | --- | --- | --- | --- |
@@ -38,7 +34,7 @@
 | 21、22、23、24 | - [ ] 複製的指令：用作指定檔案存取的位置 → - [ ] 指到檔案： → - [ ] 指到特定行數 → - [ ] 指到特定 markdown | [VS Code 複製指令指定位置](../tasknotes/VS%20Code%20%E8%A4%87%E8%A3%BD%E6%8C%87%E4%BB%A4%E6%8C%87%E5%AE%9A%E4%BD%8D%E7%BD%AE.md) | 先釐清「特定 markdown」的定位單位。 |
 | 25、26、27 | - [ ] dart 的解析有問題 → - [ ] 新增 dart 的 test case → - [ ] start 的 line 辨識不到 | [VS Code Dart 起始行解析](../tasknotes/VS%20Code%20Dart%20%E8%B5%B7%E5%A7%8B%E8%A1%8C%E8%A7%A3%E6%9E%90.md) | 先用 Dart 範例重現起始行未辨識的情況。 |
 
-## [obsidian-pilotfish-plugin](../todos/todos.md#obsidian-pilotfish-plugin)
+## [obsidian-pilotfish-plugin](todos.md#obsidian-pilotfish-plugin)
 
 | 原行 | 原項 | TaskNotes | 下一步 |
 | --- | --- | --- | --- |
@@ -48,7 +44,7 @@
 
 ## Legacy
 
-原件全留在 [docs/todos/todos.md](../todos/todos.md)，以下未另建任務，待核實項均未指派。
+原件全留在 [docs/todos/todos.md](todos.md)，以下未另建任務，待核實項均未指派。
 
 | 章節與行號 | 原項與處理理由 |
 | --- | --- |

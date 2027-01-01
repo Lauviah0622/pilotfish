@@ -63,7 +63,6 @@ Pilotfish 希望建立一個由人主導、能累積共同理解的 AI 工作環
 
 | 元件 | 責任 |
 | --- | --- |
-| [Leprechaun](apps/leprechaun/README.md) | 在目標 repo 安裝 agent workflows、skills 與可選的 packs，讓 agent 依 `leprechaun.yaml` 找到開發、修 bug 與驗收所需的工作流程。 |
 | [Scarab](apps/scarab/README.md) | 在本機輪詢 GitHub Issues，逐筆交給 Codex 以唯讀模式調查，將建議貼回原 Issue 並更新狀態標籤。 |
 | [VS Code extension](apps/vscode/) | 插入協作 block、補全 source action，並複製檔案與行號引用。 |
 | [Obsidian plugin](apps/obsidian-pilotfish-plugin/) | 在筆記插入 callout、複製游標位置引用，提供 prefix 與 skill 路徑設定。 |
@@ -71,12 +70,9 @@ Pilotfish 希望建立一個由人主導、能累積共同理解的 AI 工作環
 | [Obsidian skills](apps/obsidian-skills/) | 提供 Markdown 協作與格式規則，並收錄 Obsidian 相關 skills。 |
 | [Skills manager](apps/skills-manager/) | 以單一來源目錄管理 skills，提供初始化、盤點、差異比較、部署與 archive import。 |
 
-- 想讓 agent 在既有 repo 裡依共同的流程開發與驗收，可以從 [Leprechaun 安裝說明](apps/leprechaun/INSTALL.md) 開始。
 - 想讓 Codex 調查 GitHub Issues，可以依 [Scarab 啟動說明](apps/scarab/README.md#run-locally) 啟動 worker，並用 `agent:approved` 標記允許處理的 Issue。
 
 ## Current Status
-
-Leprechaun 已提供 `install`、`update` 與 `check` 指令，安裝時預設啟用內建 workflows 與 skills，packs 由使用者選擇。安裝流程有 E2E 測試專案，版本鎖定與 Claude Code Stop hook 仍列為待辦。 [Leprechaun 文件](apps/leprechaun/README.md)
 
 Scarab 已提供定時輪詢與本機 `POST /poll` 手動觸發，兩者共用同一個佇列。專案驗證紀錄包含真實 Codex 調查，GitHub 留言、標籤更新與多筆合格 Issue 的完整處理流程仍待在測試 repo 驗證。 [Scarab 驗證紀錄](apps/scarab/acceptance.md#實作驗證紀錄)
 
