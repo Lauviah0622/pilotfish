@@ -164,9 +164,34 @@ def create(path, data):
         stream.write(data.encode())
 
 
-def patch(args, now):
+def validate_blockers(blockers, notes, target):
+    if not isinstance(blockers, list) or any(
+        not isinstance(dep, dict) or dep.keys() != {"uid"}
+        or not isinstance(dep["uid"], str) or not dep["uid"].strip()
+        for dep in blockers
+    ):
+        raise ValueError("blockedBy requires an array of {uid: task ID}")
+    ids = [dep["uid"] for dep in blockers]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate blocker")
+    pending = list(ids)
+    visited = set()
+    while pending:
+        uid = pending.pop()
+        if uid == target:
+            raise ValueError("Circular dependency")
+        if uid in visited:
+            continue
+        visited.add(uid)
+        matches = [note for note in notes if note.fields.get("id") == uid]
+        if len(matches) != 1 or matches[0].archived:
+            raise ValueError(f"Missing, ambiguous or archived blocker: {uid}")
+        pending.extend(dep["uid"] for dep in matches[0].fields.get("blockedBy", []))
+
+
+def patch(args, now, notes, target=None):
     fields = json.loads(args.fields)
-    allowed = {"priority", "status", "scheduled", "due", "projects", "contexts", "timeEstimate", "tags"}
+    allowed = {"priority", "status", "scheduled", "due", "projects", "contexts", "timeEstimate", "tags", "blockedBy"}
     if not isinstance(fields, dict) or fields.keys() - allowed:
         raise ValueError(f"Supported fields: {sorted(allowed)}")
     if args.action == "create":
@@ -185,6 +210,8 @@ def patch(args, now):
             raise ValueError(f"{key} requires an array of strings")
     if "tags" in fields and (TAG not in (fields["tags"] or []) or ARCHIVED in fields["tags"]):
         raise ValueError("Keep the task tag. Use archive for archiving.")
+    if "blockedBy" in fields:
+        validate_blockers(fields["blockedBy"], notes, target)
     estimate = fields.get("timeEstimate")
     if estimate is not None and (type(estimate) is not int or estimate < 0):
         raise ValueError("Expected non-negative minutes")
@@ -293,7 +320,7 @@ def main():
         if not args.target.strip() or re.search(r'[\\/:*?"<>|#\[\]\r\n]', args.target) or args.target.startswith("."):
             raise ValueError("Expected a plain note title")
         path = local(folder / (args.target + ".md"))
-        fields = patch(args, now)
+        fields = patch(args, now, notes)
         fields["dateModified"] = now
         header = yaml.safe_dump({k: v for k, v in fields.items() if v is not None},
                                 allow_unicode=True, sort_keys=False)
@@ -315,7 +342,7 @@ def main():
             return note.summary()
         fields = dict(status="done", completedDate=now[:10])
     else:
-        fields = patch(args, now)
+        fields = patch(args, now, notes, note.fields.get("id"))
         if not fields and body is None:
             raise ValueError("Specify fields or body")
         if "status" in fields and note.fields.get("status") == "done":

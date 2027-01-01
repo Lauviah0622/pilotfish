@@ -2,7 +2,7 @@
 
 ## 2027-01-01 優先處理 Leprechaun
 
-從[下一輪執行計畫](../tasknotes/Leprechaun%20試用後改善.md#下一輪執行計畫)接手，先核對提交版本與工作區差異，再做第 09 項乾淨重建。既有證據見[驗收報告](../../apps/leprechaun/docs/product/acceptance.md)。
+從[試用後改善的最新進度](../tasknotes/Leprechaun%20試用後改善.md#最新進度)接手。接手試用已通過，外掛試用暫緩，見[驗收報告](../../apps/leprechaun/docs/product/acceptance.md)。
 
 ## 2027-01-01 接續 comment block 查找
 

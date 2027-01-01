@@ -6,9 +6,18 @@ For the internal Pilotfish trial, see the [M1 implementation plan](docs/implemen
 
 ## Adopt methods in a project
 
-Keep the Leprechaun package and its Node dependencies together. Add its absolute `bin` directory to PATH, then run `leprechaun init` at the target root. Select 3 for Task Management alone. The preview includes the agent entry, manifest, method guides and discoverable `.agents/skills/leprechaun-*/SKILL.md` for selected methods. Keep project rules in `docs/leprechaun/local.md`. If the target ignores `.agents/`, rerun init after checkout to rebuild the skills. Review any conflicts before confirming.
+Install the package once using Node 22+ and pnpm. From the Leprechaun package directory, run the first two commands below. Then switch to your project root and run the last two.
 
-Task Management uses the CLI's own TaskNotes helper with uv, Python 3.11+ and PyYAML 6. It can run without Obsidian. The first run may require dependency downloads. Check the actual task and archive paths before writing.
+```sh
+pnpm install --frozen-lockfile
+export PATH="$PWD/bin:$PATH"
+leprechaun init
+leprechaun status
+```
+
+Keep the package and its Node dependencies together. If the shell cannot find the command, check `command -v leprechaun` and add the absolute package `bin` directory to PATH in that shell. Select 3 for Task Management alone. The preview includes the agent entry, manifest, method guides and discoverable `.agents/skills/leprechaun-*/SKILL.md` for selected methods. Keep project rules in `docs/leprechaun/local.md`. If the target ignores `.agents/`, rerun init after checkout to rebuild the skills. Review any conflicts before confirming.
+
+Task Management uses the CLI's own TaskNotes helper with uv, Python 3.11+ and PyYAML 6. It can run without Obsidian. The first run may require dependency downloads. If uv is missing, install it and add it to PATH. For offline use, set `UV_OFFLINE=1` and choose a Python version with a cached PyYAML wheel using `UV_PYTHON`. If the cache is unavailable, run the first status check with registry access. Check the actual task and archive paths before writing.
 
 ```sh
 leprechaun status
@@ -18,6 +27,36 @@ leprechaun tasks read "<returned ID>"
 ```
 
 Create only if authorized and the search found no matching task. The default task directory is `docs/tasknotes`. Existing TaskNotes settings supply the paths. Without the plugin, set `taskNotes: { tasksFolder: tasks, archiveFolder: tasks/archive }` in `leprechaun.yaml` to reuse a project directory. Conflicting settings stop the command. Changing a path does not move existing notes. Run `leprechaun tasks --help` for the other operations.
+
+To set a prerequisite, read both tasks first. Supply the complete list of prerequisite IDs in `blockedBy` and read both tasks again to verify the relationship. Use an empty array to clear it. Keep acceptance-only conditions in the task body.
+
+```sh
+leprechaun tasks update "<task ID>" --fields '{"blockedBy":[{"uid":"<prerequisite ID>"}]}'
+```
+
+### What the preview writes
+
+The CLI manages the adoption block in `AGENTS.md`, the `adoption` list in `leprechaun.yaml`, the selected guides and `docs/leprechaun/migration.md`. Keep custom instructions in `docs/leprechaun/local.md`. Existing rules and other manifest keys belong to the project. The CLI can regenerate the Skill files from the selected methods. If an edited guide conflicts, compare the two versions in the preview and preserve your local rule before retrying.
+
+The project owns its journal, task files and `docs/leprechaun/continuation.md`. Initialization creates none of these. For an existing journal, specify its location in the local rules. If several journals or task directories are plausible, choose the intended location before writing. For tasks, set the path as above and verify it with `status`. A TaskNotes plugin setting that disagrees with the manifest must be reconciled before use.
+
+### First session
+
+Open a new session at the project root. The agent can use a matching Skill or follow `AGENTS.md` to the relevant Markdown guide. Each row can be used independently. Only Task Management requires uv and Python. Git is optional for comparing revisions. Without version evidence, report the visible workspace state.
+
+| Method | Input and tools | Try this | Expected result |
+| --- | --- | --- | --- |
+| 1 Collaboration | Project rules and the request | Discuss the scope of this change only. | A proposal, no files written. |
+| 2 Journal | Discussion and existing journal, if any | Record our decision in the existing journal. | One journal entry. Ask for the location if unclear. |
+| 3 Task Management | CLI and TaskNotes settings or defaults | Use the commands above. | One new task after authorization, readable by ID. |
+| 4 Progress Sync | Matching task and evidence | Sync progress from existing evidence. | Update only supported progress, retain pending checks. |
+| 5 Session Handoff | Tasks or a continuation index | What did we organize last time? What comes next? | Read-only answer with active work first, a one-sentence backlog and source links. |
+
+For a scoped migration, create a sample `docs/todos.md` with a `## Release` section containing `- [ ] Check the release notes`. Select 3 and 5, then ask a fresh session:
+
+> Follow AGENTS.md and docs/leprechaun/migration.md. Migrate only the Release section of docs/todos.md. Report the continuation index and any unresolved items.
+
+Check for one task and an index entry pointing back to the source. The source and other sections stay intact. Repeat the request and check that the same task ID is reused. Without Task Management, only the index is updated.
 
 ## Pilotfish personal trial
 

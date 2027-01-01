@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import * as fs from 'node:fs'
 import path from 'node:path'
 import { isDeepStrictEqual, parseArgs } from 'node:util'
-import fsExt from 'fs-ext'
+import { createRequire } from 'node:module'
 import { isMap, isSeq, parseDocument, stringify } from 'yaml'
 
 class InstallationError extends Error {}
@@ -218,6 +218,8 @@ class Installation {
   run(command, options) {
     const directory = fs.openSync(this.target, fs.constants.O_RDONLY | fs.constants.O_DIRECTORY)
     try {
+      // Only the legacy installer needs a native directory lock.
+      const fsExt = createRequire(import.meta.url)('fs-ext')
       fsExt.flockSync(directory, command === 'check' ? 'sh' : 'ex')
       const contents = readIfPresent(this.manifestPath, 'utf8')
       this.manifest = contents === undefined ? undefined : new Manifest(contents)
@@ -456,13 +458,14 @@ function runTasks(args, inspect) {
   if (result.error?.code === 'ENOENT') throw new Error('找不到 uv，請安裝 uv 並加入 PATH。')
   if (result.error) throw result.error
   if (result.status !== 0) {
-    throw new Error('TaskNotes 執行失敗。請依上方訊息檢查任務設定、Python 3.11+ 和 PyYAML 6。')
+    throw new Error('TaskNotes 執行失敗。請依上方訊息檢查任務設定、Python 3.11+ 和 PyYAML 6。離線時可用 UV_PYTHON 指定已有依賴快取的 Python 版本。')
   }
   return result.stdout
 }
 
 async function adoptionCommand(command, args) {
   const { adoptedMethods } = await import('./init/plan.js')
+  const { methods } = await import('./init/methods.js')
   const ids = adoptedMethods()
   if (command === 'tasks') {
     if (!ids.includes('tasks')) throw new Error('請先在專案根目錄執行 leprechaun init 並選用 Task Management。')
@@ -472,11 +475,15 @@ async function adoptionCommand(command, args) {
   if (args.length) throw new Error('Usage: leprechaun status')
   console.log('已選方法 ' + (ids.join(', ') || '無，請執行 leprechaun init'))
   for (const id of ids) {
+    console.log('  ' + methods.find(method => method.id === id).summary)
     const paths = ['docs/leprechaun/' + id + '.md', '.agents/skills/leprechaun-' + id + '/SKILL.md']
     for (const file of paths) {
       if (isFile(file)) console.log('  ' + file)
       else console.log('缺少 ' + file + '，請重跑 leprechaun init 檢查預覽。')
     }
+  }
+  for (const file of ['AGENTS.md', 'docs/leprechaun/local.md', 'docs/leprechaun/migration.md']) {
+    if (ids.length && !isFile(file)) console.log('缺少 ' + file + '，請重跑 leprechaun init 檢查預覽。')
   }
   if (ids.includes('tasks')) {
     const { folder, archive, count } = JSON.parse(runTasks(['status'], true))

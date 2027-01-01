@@ -117,3 +117,27 @@
 | 只允許本機快速驗證，另有外部服務需求 | `node check.mjs` | v1 版本檢查通過，退出碼 0。未執行外部檢查，記錄待授權。 |
 
 三輪均只修改子任務正文與修改時間，保留既有失敗紀錄、ID、進行中狀態與父子關聯，父項逐位元一致。指引由 Agent 解讀，CLI 負責資料讀寫。另執行 `node --test --test-reporter=dot apps/leprechaun/e2e/init.test.js`，14 項通過，涵蓋進度指引與 Skill 的升級及自訂內容保留。
+
+## f3bccb3 下一輪驗收
+
+以 `codex/ubin-workflow-discussion` 的 `f3bccb3` 加本輪工作區變更驗收。macOS、Node 24.24.0、pnpm 10.14.0、Python 3.11、PyYAML 6.0.5。以 `git diff -- apps/leprechaun/init apps/leprechaun/leprechaun.js apps/leprechaun/foundation/tasknotes/tasks.py` 取得實測程式差異，SHA-256 為 `d685240a9c249db5fd13805ac53ca634be4dae3d7314d30cd38241f6554d8819`。新 Session 用 Codex CLI 的 `exec --ephemeral --no-read-memories --no-subagents --json`。所有專案資料操作均在隔離副本執行。
+
+| 改善項 | 結果 | 操作與觀察 |
+| --- | --- | --- |
+| 09 · R5 重建與升級 | 通過 | `git clone --no-local --no-hardlinks` 取得完整乾淨 checkout，`pnpm install --offline --frozen-lockfile` 重建依賴。乾淨環境以絕對 bin 路徑執行 `status`、`init` 全選、`tasks list --all` 和 `tasks read`。Git 還原入口、設定、資料和舊指引，init 重建被忽略的五份 Skill，升級入口、handoff、tasks、migration。22 份任務原文、ID、日誌與索引保留。 |
+| 09 · R5 舊資料及跨專案 | 通過 | `git archive` 取 78555d3 與 b0d3910 的 AGENTS.md、leprechaun.yaml 和 docs。前者升級五份 Skill、入口及四份指引，後者首次採用。兩者各保留 21 份任務及原始資料。另以 Utter 5f40c0a 的獨立 clone 全選、建立一份任務並依 ID 讀回。各組取消時無寫入，重跑逐檔雜湊一致。回歸測試涵蓋手改衝突、過期預覽、第二次發布失敗與重試。 |
+| 01、02 · R1、R2 安裝 | 通過 | 空目錄分別單選 1～5。每組新增 6 檔，預覽和內容相符，status 唯讀，無其他方法的專屬目錄。自訂專案保留 notes/history 與 work/items，沿用既有日誌規則，任務寫入 work/items。設定衝突時 status、create 都失敗且無寫入。檔案歸屬與依賴見 [README](../../README.md#adopt-methods-in-a-project)。 |
+| 04 · R3 首次操作 | 通過 | `tasks list --all --query "Review access"` 初次為空，建立後依 ID 讀回，查重命中一次。缺 uv 時提示安裝。離線環境的預設 Python 缺 PyYAML，指定 `UV_PYTHON=3.11` 後通過。新 Session 只遷移 Release 一節，建立一份任務與索引，Later 和原文保留。 |
+| 03 · R2 探索 | 部分通過 | 讀回三輪工具紀錄。A 主動讀 handoff、progress、tasks 的 SKILL.md，B 指定後有 Codex 的 skill 內容注入，C 讀 Markdown。自然提問能找到 Skill，目前只觀察到讀檔，原生自動注入待驗。另用 Journal 單選先討論，再明示記錄，只新增 docs/journal/trial.md，未使用任務工具。 |
+| 08 · R4 接手 | 通過 | 在相同資料只改一份任務的下一步。精簡索引、無索引、無原生入口、指定 Skill 四輪都找到「白樺」、離線還原待驗、保留天數待決和原件。Doing 優先，Todo 一句。唯讀環境的 uv 快取鎖受限時可直接讀原件。無 Doing 首輪仍提舊步驟，修訂後首句明說沒有進行中工作，僅提出排程。 |
+| 05 · R4 拆分 | 通過 | 無舊分組的 Session 先記錄理由再遷移。第一輪 26 份出現過短標題，第二輪 18 份遇到 CLI 無法寫入阻塞。修正後重新從三節原文開始，最終 16 份（3、6、7），重跑新增 0 份，16 個唯一 ID，原文與重跑前後文件逐位元一致。兩個 delete 分開，歷史及未決項可追溯。兩條開工依賴雙向讀回，Dart 測例列驗收條件。分組與依賴由 Agent 依原文推導。另核對原試用資料的 5 條父子與 4 條阻塞關聯。 |
+| 07 · RF4b 同步 | 通過 | 最終工具重跑三份 v1 副本。預設只採既有證據，另兩輪獲准執行 `node check.mjs` 成功。外部檢查維持待授權。三輪均保留失敗紀錄、父子關聯、狀態和 ID。 |
+| 06 · R5 TaskNotes | 部分通過 | Obsidian 1.16.2，TaskNotes 5.2.0，獨立 Vault 使用 task 標籤、docs/tasknotes 與 docs/tasknotes/archive。CLI 查得 15 份任務（2 進行中、13 待辦），皆 normal。更新一項優先級後讀回 ID、正文、父子與阻塞關聯一致。隔離設定檔的 CLI 未啟用，原生操作工具只連到其他 Vault。外掛畫面及外掛與 CLI 雙向編輯待人工驗證。 |
+
+最終回歸在 `apps/leprechaun` 執行 `pnpm run test`，26 項通過。從 repo 根目錄執行 `python3 apps/leprechaun/foundation/tasknotes/test_tasks.py -v`，8 項通過。新增開工依賴的建立、清除、無效 ID、循環拒絕及入口升級測試。另確認安裝命令仍使用原生目錄鎖，方法命令可在不同 Node 版本下啟動。
+
+### 使用者試用結果
+
+依使用者提供的兩次首答，`vault` 單選 tasks，uv 快取寫入受限時直接讀取 15 份任務，辨識出 2 項進行中與 13 項待辦。此副本未啟用 handoff，待辦展開為三段。
+
+`trial-final` 已啟用 handoff。自然提問時先指出「白樺」離線還原，列出保留天數待決，Todo 以一句摘要呈現排程。接手回答通過。原生 Skill 自動載入仍待工具紀錄確認，TaskNotes 外掛雙向編輯依使用者指示暫緩。試用入口在本機 `/private/tmp/leprechaun-qEQbBj/trial/試用.md`。

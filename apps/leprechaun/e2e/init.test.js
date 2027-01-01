@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { parse } from 'yaml'
-import { previousProgressGuide, legacyTasksGuide, groupedHandoffGuide, previousHandoffGuide, methods } from '../init/methods.js'
+import { previousSummaryGuide, entry, previousEntry, previousMigration, migration, previousProgressGuide, legacyTasksGuide, groupedHandoffGuide, previousHandoffGuide, methods } from '../init/methods.js'
 import { apply, plan } from '../init/plan.js'
 
 const root = path.resolve(import.meta.dirname, '../../..')
@@ -185,7 +185,7 @@ test('RF4a upgrades both handoff entries and preserves custom guidance', () => {
   for (const file of entries) {
     assert.match(read(file), /先列 Doing.*Todo.*最多一句，只列總數和主要類別/)
   }
-  for (const older of [previousHandoffGuide, groupedHandoffGuide]) {
+  for (const older of [previousHandoffGuide, groupedHandoffGuide, previousSummaryGuide]) {
     for (const file of entries) fs.writeFileSync(file, read(file).replace(guide, older))
     run('5\ny\n')
     for (const file of entries) assert.ok(read(file).includes(guide))
@@ -210,4 +210,20 @@ test('RF4b upgrades progress guidance and preserves local edits', () => {
   const custom = files()
   run('4\ny\n')
   assert.deepEqual(files(), custom)
+})
+
+test('upgrade the agent entry and migration guide without replacing project rules', () => {
+  run('2 5\ny\n')
+  const agent = read('AGENTS.md').replace(entry, previousEntry).replaceAll('\n', '\r\n')
+  fs.writeFileSync('AGENTS.md', agent)
+  fs.writeFileSync('docs/leprechaun/migration.md', previousMigration)
+  const output = run('2 5\ny\n')
+  assert.equal(read('AGENTS.md'), agent.replace(previousEntry.replaceAll('\n', '\r\n'), entry.replaceAll('\n', '\r\n')))
+  assert.equal(read('docs/leprechaun/migration.md'), migration)
+  assert.match(output, /只更新指定日誌/)
+  assert.match(output, /預期唯讀/)
+  assert.doesNotMatch(output, /leprechaun tasks create/)
+  const upgraded = files()
+  run('2 5\ny\n')
+  assert.deepEqual(files(), upgraded)
 })

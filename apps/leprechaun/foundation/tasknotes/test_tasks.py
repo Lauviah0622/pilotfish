@@ -39,6 +39,21 @@ class Discovery(Vault):
         self.assertEqual(links["children"], [row["path"]])
         self.assertEqual(links["blocks"], [row["path"]])
 
+    def test_blockers_round_trip_and_invalid_edits(self):
+        parent, = self.call("list")
+        fields = json.dumps({"blockedBy": [{"uid": parent["id"]}]})
+        child = self.call("create", "child", "--fields", fields, body="驗收條件\n")
+        self.assertEqual(self.call("read", child["id"])["related"]["blockers"], [parent["path"]])
+        self.assertEqual(self.call("read", parent["id"])["related"]["blocks"], [child["path"]])
+        original = self.path.read_bytes()
+        for uid in (parent["id"], child["id"], "missing"):
+            patch = json.dumps({"blockedBy": [{"uid": uid}]})
+            self.call("update", parent["id"], "--fields", patch, fail=True)
+            self.assertEqual(self.path.read_bytes(), original)
+        self.call("update", child["id"], "--fields", '{"blockedBy":[]}')
+        self.assertEqual(self.call("read", parent["id"])["related"]["blocks"], [])
+        self.assertTrue(self.call("read", child["id"])["note"].endswith("驗收條件\n"))
+
     def test_missing_and_duplicate(self):
         self.assertIn("not found", self.call("read", "missing", fail=True))
         self.call("create", "咖啡 A", fail=True)

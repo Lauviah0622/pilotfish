@@ -3,7 +3,7 @@ import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { parseDocument, isMap } from 'yaml'
-import { previousProgressGuide, entry, legacyTasksGuide, groupedHandoffGuide, previousHandoffGuide, methods, migration } from './methods.js'
+import { previousSummaryGuide, previousProgressGuide, previousMigration, previousEntry, entry, legacyTasksGuide, groupedHandoffGuide, previousHandoffGuide, methods, migration } from './methods.js'
 
 const directory = 'docs/leprechaun'
 const manifest = 'leprechaun.yaml'
@@ -98,17 +98,17 @@ export function plan(selected) {
   }, 'adoption: [' + selected.join(', ') + ']')
   files.pop()
   add(directory + '/local.md', text => text ?? local)
-  const oldMigration = migration.replace(
+  const oldMigration = previousMigration.replace(
     '同一交付範圍可分組，能獨立交付、有不同依賴或需分別驗收時拆成子項。區分阻擋開工與只影響驗收的條件。',
     '可按同一交付範圍分組，子項保留明細。')
-  managed(directory + '/migration.md', migration, [oldMigration])
+  managed(directory + '/migration.md', migration, [oldMigration, previousMigration])
   for (const { id, name, guide, summary } of methods) {
     if (!ids.includes(id)) continue
     const content = '# ' + name + '\n\n' + guide + '\n'
     const previous = {
       tasks: [legacyTasksGuide],
       progress: [previousProgressGuide],
-      handoff: [groupedHandoffGuide, previousHandoffGuide, previousHandoffGuide.replace('以任務的最新狀態為準，索引只保留入口與下一步。', '')],
+      handoff: [previousSummaryGuide, groupedHandoffGuide, previousHandoffGuide, previousHandoffGuide.replace('以任務的最新狀態為準，索引只保留入口與下一步。', '')],
     }[id] ?? []
     const older = previous.map(body => '# ' + name + '\n\n' + body + '\n')
     managed(directory + '/' + id + '.md', content, older)
@@ -121,12 +121,17 @@ export function plan(selected) {
   add('AGENTS.md', (text = '') => {
     if (!text.includes('leprechaun:adoption')) return append(text, entry)
     const normalized = text.replaceAll('\r\n', '\n')
+    const installed = ('\n' + normalized + '\n').includes('\n' + previousEntry + '\n') ? previousEntry : entry
     if (!normalized.split('\n').some(l => l === '<!-- leprechaun:adoption -->')
-        || !('\n' + normalized + '\n').includes('\n' + entry + '\n')
+        || !('\n' + normalized + '\n').includes('\n' + installed + '\n')
         || normalized.split('leprechaun:adoption').length !== 3) {
       throw new Error('入口標記或內容衝突')
     }
-    return text
+    if (installed === entry) return text
+    const nl = text.includes('\r\n') ? '\r\n' : '\n'
+    const oldBlock = previousEntry.replaceAll('\n', nl)
+    if (!text.includes(oldBlock)) throw new Error('入口換行格式衝突')
+    return text.replace(oldBlock, entry.replaceAll('\n', nl))
   }, entry)
   return files
 }

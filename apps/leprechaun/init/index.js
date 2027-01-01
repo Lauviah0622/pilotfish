@@ -9,6 +9,8 @@ function show(prefix, text) {
 }
 
 function preview(files) {
+  console.log('專案維護 docs/leprechaun/local.md、既有規則與設定。CLI 管理方法指引、遷移指引、入口區塊與 adoption 清單。')
+  console.log('Skill 可由 init 重建。日誌、任務及接續索引由專案維護，init 不寫入這些資料。')
   for (const { file, before: { text }, after, conflict } of files) {
     const action = conflict ? '衝突' : text === undefined ? '新增' : text === after ? '沿用' : '變更'
     console.log('\n' + action + ' ' + file, conflict ?? '')
@@ -48,9 +50,12 @@ export async function run() {
       const done = apply(files)
       console.log('已寫入 ' + (done.join(', ') || '無變更') + '。未完成項目 無。')
       console.log('執行 leprechaun status 查看方法與工具。')
-      if (files.some(item => item.file === 'docs/leprechaun/tasks.md')) {
+      const active = methods.filter(({ id }) => files.some(item => item.file === 'docs/leprechaun/' + id + '.md'))
+      for (const { name, trial } of active) console.log(name + ' · ' + trial)
+      if (active.some(({ id }) => id === 'tasks')) {
         console.log('先用 leprechaun tasks list --all 查重。經授權後用 leprechaun tasks create "任務標題" 建立，並用 leprechaun tasks read "回傳的 ID" 讀回。')
       }
+      console.log('遷移會更新接續索引，選用 Task Management 時也可建立任務。原件保留。')
       console.log('另開 AI Session，替換範圍後送出「請從 AGENTS.md 開始，依 docs/leprechaun/migration.md 自主遷移 <來源路徑和章節>，回報接續索引和 legacy 位置。」')
       return
     }
